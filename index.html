@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모양 놀이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5fc;color:#252743;font:15px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.5px}button,input{font:inherit;color:inherit;letter-spacing:inherit}button,header,.row,h2,.bar,.panel,.gallery{display:flex;align-items:center;gap:9px}button{border:0;background:none;cursor:pointer;justify-content:center;border-radius:12px;font-weight:700;padding:10px;white-space:nowrap;transition:.15s}button:hover{background:#f1efff;color:#6045db}button:active{transform:scale(.95)}button:disabled{opacity:.32;cursor:default}button svg,h2 svg,.stat svg{width:21px;height:21px}header{height:82px;background:white;border-bottom:1px solid #e7e6f3;padding:0 max(3.5vw,(100vw - 1360px)/2);gap:14px}.brand{font-size:26px;font-weight:1000;letter-spacing:-1.6px;gap:10px}.spacer{flex:1}.solid,.outline{padding:13px 21px}.solid,.solid:hover{background:#7051ee;color:white;box-shadow:0 3px 0 #5437cf}.outline{border:1.5px solid #dfdeef}.help{color:#666881}
+main{width:93%;max-width:1360px;margin:25px auto;display:grid;grid-template-columns:284px 1fr;gap:22px}aside,.board,.gallery{background:white;border:1px solid #e6e5f2;border-radius:23px;box-shadow:0 4px 10px #34306506}aside{padding:22px}h2{font-size:18px;margin:0 0 16px;font-weight:900}h2 svg,.stat svg{color:#7253e8}.shapes,.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.shapes button{flex-direction:column;padding:9px 0 7px;background:#f7f7fc;gap:5px;font-size:13px;color:#50536a;touch-action:none}.shapes button:hover{background:#efebff;box-shadow:0 0 0 2px #ad9bff}.shapes svg{width:41px;height:39px;overflow:visible}hr{border:none;border-top:1px solid #ecebf5;margin:22px 0}.colors{grid-template-columns:repeat(6,1fr);gap:12px 8px}.colors button{border-radius:50%;aspect-ratio:1;padding:0;color:white}.colors button.chosen{outline:2px solid var(--color);outline-offset:2px}.board{display:flex;flex-direction:column;overflow:hidden;min-width:0}.bar{height:68px;padding:0 20px;border-bottom:1px solid #ececf5;position:relative;gap:4px;color:#585c76}.bar b{height:23px;width:1px;background:#e6e6f0;margin:0 8px}.title{position:absolute;left:50%;transform:translateX(-50%);font-size:18px;color:#2b2d48}.title{max-width:40%;overflow:hidden}.title svg{width:16px;color:#9193ac}.on{background:#f0edff;color:#704aea}.area{position:relative;flex:1;overflow:hidden;background:white}.grid{background-image:radial-gradient(#dcdfee 1.2px,transparent 1.3px);background-size:23px 23px;background-position:center}#stage{width:100%;height:100%;position:absolute;touch-action:none;user-select:none}#stage g[data-i]{cursor:grab}#stage g[data-i]:hover{filter:brightness(.96)}.panel,.stat{position:absolute;bottom:17px;background:white;box-shadow:0 3px 12px #3026790d;border:1px solid #e9e8f3;border-radius:14px;font-weight:bold;font-size:14px}.stat{left:18px;padding:10px 15px;color:#656782}.stat strong{color:#704aea}.panel{right:18px;gap:2px;padding:2px}.panel button{padding:8px}.panel span{width:50px;text-align:center}.panel svg{width:18px;height:18px}#edit{bottom:auto;top:10px;left:50%;transform:translateX(-50%);z-index:2}#edit[hidden]{display:none}#edit button:last-child{color:#ef5265}.gallery{grid-column:1/-1;padding:17px 22px;gap:14px}.gallery h2{margin:0 12px 0 0;white-space:nowrap}.gallery button{flex:1;padding:6px;border:1.5px solid transparent;background:#f8f8fd;gap:6px;color:#444761}.gallery button:hover,.gallery .active{border-color:#9177ff;background:#f4f0ff;color:#6645e3}.gallery button svg{width:62px;height:59px}dialog{border:0;border-radius:22px;color:inherit;padding:28px;width:min(400px,90vw);line-height:1.7}dialog::backdrop{background:#20174555}input{width:100%;padding:10px;border:1px solid #cac6db;border-radius:10px}dialog .row{justify-content:flex-end;margin-top:20px}
+@media(min-width:1000px){.board,aside{min-height:clamp(570px,calc(100vh - 270px),810px)}aside{display:flex;flex-direction:column}.shapes{flex:1;grid-auto-rows:1fr}}
+@media(max-width:1080px){.gallery{overflow:auto}.gallery button{min-width:108px}.gallery h2{font-size:16px}.gallery button svg{width:46px}}
+@media(max-width:999px){main{grid-template-columns:1fr;gap:12px;margin:14px auto}.board{grid-row:1;height:62vw;min-height:380px}aside{padding:16px}.shapes{grid-template-columns:repeat(6,1fr)}.colors{grid-template-columns:repeat(12,1fr);max-width:535px}hr{margin:12px 0}h2{margin-bottom:10px}.gallery{padding:10px}}
+@media(max-width:650px){header{height:64px;gap:4px}.brand{font-size:19px;gap:4px}.brand svg{width:34px}header button{padding:8px!important;font-size:13px}header button span,.bar b,.bar button span{display:none}.bar{height:50px;padding:0 5px;gap:0}.bar button{padding:7px}.title{font-size:15px;gap:4px}.stat,.panel{bottom:7px;font-size:12px}.stat{left:7px;padding:7px}.panel{right:7px}.shapes{gap:5px}.shapes button{font-size:10px;gap:2px;padding:6px 0}.shapes svg{width:30px;height:30px}.colors{gap:6px}aside{padding:12px}h2{font-size:15px}.gallery{gap:7px}.gallery h2{display:none}.colors svg{width:13px}.board{height:52vh;min-height:335px}.panel button{padding:6px}}
+</style>
+<header><div class="brand row"><svg width="49" height="46" viewBox="0 0 50 46"><path fill="#ffbc32" d="M3 23L16 1Q18 -1 20 2L33 23Z"/><rect x="2" y="21" width="23" height="23" rx="6" fill="#ff7266"/><circle cx="33" cy="28" r="16" fill="#7556ef"/><path stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" d="M28 24v2m10-2v2m-9 6q4 5 8 0"/></svg>모양 놀이터</div><div class="spacer"></div>
+<button class="help" id="help" aria-label="사용 방법" data-icon="help"><span>사용 방법</span></button><button class="outline" id="fresh" aria-label="새로 만들기" data-icon="plus"><span>새로 만들기</span></button><button class="solid" id="save" data-icon="save">저장하기</button></header>
+<main><aside><h2 data-icon="shapes">도형 고르기</h2><div class="shapes"></div><hr><h2 data-icon="paint">색깔 고르기</h2><div class="colors"></div></aside>
+<section class="board"><div class="bar"><button id="undo" title="실행 취소" data-icon="undo"></button><button id="redo" title="다시 실행" data-icon="redo"></button><button class="title" id="rename"></button><div class="spacer"></div><button id="grid" class="on" title="격자 표시" data-icon="grid"><span>격자</span></button><b></b><button id="clear" title="모두 지우기" data-icon="trash"></button></div>
+<div class="area grid"><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="edit" class="panel" hidden></div><div class="stat row" data-icon="layers">도형 <strong id="count"></strong></div><div class="panel"><button id="out" title="축소" data-icon="minus"></button><span id="scale">100%</span><button id="in" title="확대" data-icon="plus"></button><button id="fit" title="원래 크기" data-icon="fit"></button></div></div></section>
+<div class="gallery"><h2 data-icon="spark">따라 만들기</h2></div></main>
+<dialog><form method="dialog"><h2></h2><div id="message"></div><div class="row"><button type="button" id="cancel">취소</button><button class="solid" value="ok">확인</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s), icons={
+help:'M10 9a2.3 2.3 0 1 1 3.5 2L12 12v1m0 3v.2 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+plus:'M5 12h14M12 5v14',minus:'M5 12h14',save:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',
+grid:'M4 4h16v16H4ZM4 12h16M12 4v16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4',
+layers:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+shapes:'M12 2l5 8H7ZM3 14h7v7H3ZM21 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+paint:'M12 22a10 10 0 1 1 10-10q0 4-5 4h-2q-2 0-1 3t-2 3M7 11h.6M10 7h.6M15 7h.6M18 11h.6',
+spark:'M10 4Q11 13 19 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6m-3-3h6',
+check:'M5 12l5 5L20 7',copy:'M9 9h12v12H9ZM5 15H3V3h12v2',rotate:'M21 10a9 9 0 1 0-2 8M21 4v6h-6',flip:'M12 3v18M8 6v12H2ZM16 6v12h6Z'}
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+const colors=['#ff6269','#ff933e','#ffcd37','#79cf59','#22c6a1','#47c9eb','#5089fc','#8063f5','#ef76bd','#96634e','#303954','#ffffff']
+const names='원 삼각형 정사각형 직사각형 반원 마름모 사다리꼴 평행사변형 오각형 육각형 별 하트'.split(' ')
+const paths=['M-50 0a50 50 0 1 0 100 0a50 50 0 1 0-100 0','M0 -50L50 50H-50Z','M-50 -50H50V50H-50Z',null,'M-50 50A50 100 0 0 1 50 50Z','M0 -50L50 0 0 50-50 0Z','M-30 -50H30L50 50H-50Z','M-20 -50H50L20 50H-50Z','M0 -50L50-12 31 50H-31L-50-12Z','M-50 0-25-50H25L50 0 25 50H-25Z','M0-50 15-17 50-13 24 12 31 47 0 30-31 47-24 12-50-13-15-17Z','M0 48C-12 35-51 10-49-19Q-45-62 0-34Q45-62 49-19C51 10 12 35 0 48Z']
+paths[3]=paths[2]
+const defaults=[6,0,2,4,7,8,1,6,3,7,2,0],ratios=[1,.88,1,.58,.5,1.2,.68,.68,1,.87,1,.94]
+const shape=(t,c,x,y,w,h=w*ratios[t],r=0)=>({t,c,x,y,w,h,r})
+function draw(o,i=-1){return `<g data-i="${i}" transform="translate(${o.x} ${o.y}) rotate(${o.r}) scale(${o.w/100*(o.flip?-1:1)} ${o.h/100})"><path d="${paths[o.t]}" fill="${colors[o.c]}" stroke="${o.c===11?"#dbdeed":colors[o.c]}" stroke-width="2" stroke-linejoin="round"/></g>`}
+function scene(fn){let a=[];fn((...p)=>a.push(shape(...p)));return a}
+const templates=[
+scene(s=>{
+s(0,4,201,164,95);s(0,5,201,164,164,25,-20);s(4,4,193,142,95,47.5,-20)
+;[[-229,-91,50],[-204,65,26],[198,-96,36],[273,19,59],[-41,-188,28],[83,168,31],[-277,126,24]].forEach(([x,y,w])=>s(10,2,x,y,w,w,9))
+s(0,7,-285,11,15);s(0,0,241,-164,18);s(0,5,119,84,14)
+let R=Math.PI/6,part=(t,c,x,y,w,h,r=0)=>s(t,c,x*Math.cos(R)-y*.5-3,x*.5+y*Math.cos(R)-9,w,h,r+30)
+part(1,1,0,159,81,126,180);part(1,2,0,140,50,87,180)
+part(6,7,0,92,114,44,180)
+part(1,0,-69,50,92,124,0);part(1,0,69,50,92,124)
+part(3,6,0,1,138,179);part(1,0,0,-143,138,110)
+part(3,2,0,71,138,16);part(0,11,0,-18,86,86);part(0,7,0,-18,69,69);part(0,5,0,-18,57,57);part(0,11,-9,-27,13,13)
+}),
+scene(s=>{s(0,2,204,-144,83);s(3,9,166,101,28,130);s(1,4,166,8,142,186);s(1,3,166,-65,116,139);s(2,2,-50,57,214);s(3,9,34,-94,38,123);s(1,0,-50,-111,302,140);s(3,7,-50,111,58,107);s(0,2,-33,112,9);for(let x of [-113,13])s(2,5,x,21,48)}),
+scene(s=>{for(let d of [-1,1]){s(3,10,d*34,-114,8,98,d*36);s(0,10,d*64,-154,21);s(0,7,d*104,-54,193,160,d*-35);s(0,8,d*87,81,144);s(0,2,d*125,-59,71);s(0,11,d*97,85,48)}s(0,10,0,27,47,248);s(0,10,0,-85,60)}),
+scene(s=>{s(0,2,166,-109,94);s(3,9,0,-22,12,262);s(1,6,-80,-36,137,224);s(1,0,85,-11,145,173);s(6,7,0,130,426,89,180);for(let x of [-93,0,93])s(0,11,x,130,31)}),
+scene(s=>{s(1,1,151,0,166,181,-90);s(5,2,-31,0,348,240);s(1,0,-14,44,95,87,90);s(0,11,-109,-11,48);s(0,10,-115,-11,22);s(0,5,-217,-74,23);s(0,5,-183,-129,42)}),
+scene(s=>{s(3,10,0,-149,10,64);s(0,0,0,-184,32);for(let d of [-1,1]){s(3,7,d*54,147,43,70);s(3,4,d*123,65,42,105);s(0,2,d*124,117,43)}s(3,6,0,59,184,129);s(3,5,0,-70,234,134);for(let d of [-1,1])s(0,10,d*56,-84,33);s(3,11,0,-37,65,13);s(0,2,0,57,57)})
+]
+const labels=['우주 로켓','우리 집','나비','돛단배','물고기','로봇'],stage=$('#stage'),area=$('.area'),edit=$('#edit'),dlg=$('dialog')
+let state={items:templates[0],name:labels[0],id:0},sel=-1,color=-1,zoom=1,historyList=[],future=[],drag=null
+const clone=structuredClone
+state=clone(state)
+try{state=JSON.parse(localStorage.playShapesV1)||state}catch{}
+function button(parent,html,title,fn){let b=document.createElement('button');b.innerHTML=html;b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;$(parent).append(b);return b}
+function modal(title,msg,fn,input=false){
+$('dialog h2').textContent=title;$('#message').innerHTML=msg;$('#cancel').hidden=!fn;$('#cancel').style.display=fn?'':'none';$('#cancel').onclick=()=>dlg.close('cancel')
+dlg.returnValue='';dlg.onclose=()=>{if(dlg.returnValue==='ok'&&fn)fn()};dlg.showModal()
+if(input){$('input').value=state.name;$('input').select()}}
+function record(){historyList.push(clone(state));if(historyList.length>80)historyList.shift();future=[]}
+function change(fn){record();fn();render()}
+function restore(a,b){if(!a.length)return;b.push(state);state=a.pop();sel=-1;zoom=1;render()}
+$('#undo').onclick=()=>restore(historyList,future);$('#redo').onclick=()=>restore(future,historyList)
+function load(id){change(()=>{state={id,name:labels[id]||'나의 작품',items:clone(templates[id]||[])};sel=-1;color=-1;zoom=1})}
+labels.forEach((l,i)=>button('.gallery',`<svg viewBox="-310 -230 620 460">${templates[i].map(o=>draw(o)).join('')}</svg>`+l,l+' 열기',()=>load(i)))
+$('#fresh').onclick=()=>load(-1)
+$('#clear').onclick=()=>modal('모두 지울까요?','그림판에 있는 도형을 모두 지워요.',()=>change(()=>{state.items=[];sel=-1;state.id=-1}))
+$('#help').onclick=()=>modal('사용 방법','<b>1. 도형을 골라요</b><br>도형을 누르거나 그림판에 끌어 놓으세요. 빈 곳을 누르고 색을 고르면 새 도형에 적용돼요.<p><b>2. 모양을 바꿔요</b><br>조각을 끌어 옮기고, 선택한 조각은 위쪽 도구로 크기와 방향을 바꿔 보세요. 점을 켜면 위치를 맞추기 쉬워요.</p><b>3. 작품을 만들어요</b><br>아래 예시를 누르면 그림판에 불러와요. 이전 그림은 실행 취소로 되돌릴 수 있어요. 제목을 누르면 이름을 바꿀 수 있고 저장하면 PNG 그림이 내려받아져요.')
+$('#rename').onclick=()=>modal('작품 이름','<input maxlength="14" required aria-label="작품 이름">',()=>change(()=>state.name=$('input').value.trim()||'나의 작품'),true)
+$('#grid').onclick=e=>e.currentTarget.classList.toggle('on',area.classList.toggle('grid'))
+function view(){let k=Math.max(810/area.clientWidth,550/area.clientHeight)/zoom,w=area.clientWidth*k,h=area.clientHeight*k;stage.setAttribute('viewBox',[-w/2,-h/2,w,h].join(' '));$('#scale').textContent=Math.round(zoom*100)+'%';$('#out').disabled=zoom<=.5;$('#in').disabled=zoom>=2}
+new ResizeObserver(view).observe(area)
+for(const [id,d] of [['out',-.1],['in',.1],['fit',0]])$('#'+id).onclick=()=>{zoom=d?Math.round((zoom+d)*10)/10:1;view()}
+function paint(){
+let o=state.items[sel]
+stage.innerHTML=state.items.map(draw).join('')+(o?`<rect x="${-o.w/2-7}" y="${-o.h/2-7}" width="${o.w+14}" height="${o.h+14}" transform="translate(${o.x} ${o.y}) rotate(${o.r})" fill="none" stroke="#603cea" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4" pointer-events="none"/>`:'')}
+function render(){
+paint();view();edit.hidden=sel<0;$('#count').textContent=state.items.length+'개';$('#rename').textContent=state.name.length>7?state.name.slice(0,6)+'…':state.name;$('#rename').title=state.name;$('#rename').insertAdjacentHTML('beforeend',icon('pen'))
+$('#undo').disabled=!historyList.length;$('#redo').disabled=!future.length
+document.querySelectorAll('.gallery button').forEach((b,i)=>b.classList.toggle('active',i===state.id))
+document.querySelectorAll('.colors button').forEach((b,i)=>{let yes=i===(state.items[sel]?.c??color);b.classList.toggle('chosen',yes);b.innerHTML=yes?icon('check'):''})
+try{localStorage.playShapesV1=JSON.stringify(state)}catch{}}
+colors.forEach((c,i)=>{let b=button('.colors','','빨강 주황 노랑 연두 초록 하늘 파랑 보라 분홍 갈색 남색 흰색'.split(' ')[i],()=>{if(sel>=0)change(()=>state.items[sel].c=i);else{color=color===i?-1:i;render()}});b.style.cssText='background:'+c+';--color:'+c+(i===11?';border:1px solid #ccd1e1;color:#656786;--color:#8475df':'')})
+function add(t,x,y){change(()=>{let n=state.items.filter(o=>o.t===t).length%6;sel=state.items.push(shape(t,color<0?defaults[t]:color,x??(-150+n*38),y??(-90+n*32),110))-1})}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse())}
+names.forEach((n,i)=>{
+let b=button('.shapes',`<svg viewBox="-62 -62 124 124">${draw(shape(i,defaults[i],0,0,106))}</svg>`+n,n,()=>add(i))
+b.onpointerdown=e=>{if(e.button!==0)return;b.setPointerCapture(e.pointerId);let ghost
+b.onpointermove=f=>{if(!ghost&&Math.hypot(f.clientX-e.clientX,f.clientY-e.clientY)>6){ghost=b.firstChild.cloneNode(true);ghost.style.cssText='position:fixed;width:60px;height:60px;pointer-events:none;opacity:.7;z-index:10';document.body.append(ghost)}
+if(ghost){ghost.style.left=f.clientX-30+'px';ghost.style.top=f.clientY-30+'px'}}
+b.onpointerup=b.onpointercancel=f=>{b.onpointermove=null;if(!ghost)return;ghost.remove();b.onclick=null;setTimeout(()=>b.onclick=()=>add(i),250);let p=point(f);if(f.type==='pointerup'&&stage.viewBox.baseVal.width/2>Math.abs(p.x)&&stage.viewBox.baseVal.height/2>Math.abs(p.y))add(i,p.x,p.y)}}})
+function act(k){if(sel<0)return;change(()=>{let a=state.items,o=a[sel];switch(k){
+case 'trash':a.splice(sel,1);sel=-1;break
+case 'rotate':o.r+=15;break
+case 'flip':o.flip=!o.flip;break
+case 'copy':sel=a.push({...o,x:o.x+25,y:o.y+25})-1;break
+case 'layers':a.push(a.splice(sel,1)[0]);sel=a.length-1;break
+default:let f=k==='plus'?1.15:1/1.15;if(o.w*f>=8&&o.w*f<=650){o.w*=f;o.h*=f}
+}})}
+;['minus','plus','rotate','flip','copy','layers','trash'].forEach((k,i)=>button('#edit',icon(k),['작게','크게','15도 회전','좌우 반전','복제','맨 앞으로','삭제'][i],()=>act(k)))
+stage.onpointerdown=e=>{if(drag||e.button!==0)return;sel=Number(e.target.closest('g')?.dataset.i??-1);if(sel>=0){stage.setPointerCapture(e.pointerId);drag={p:point(e),o:clone(state.items[sel]),id:e.pointerId}}render()}
+stage.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let p=point(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y
+if(!drag.moved){if(Math.hypot(dx,dy)<3)return;record();drag.moved=true}
+let o=state.items[sel];o.x=Math.max(-370,Math.min(370,drag.o.x+dx));o.y=Math.max(-235,Math.min(235,drag.o.y+dy));paint()}
+stage.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;render()}}
+document.onkeydown=e=>{if(dlg.open||drag)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'#redo':'#undo').click()}else if(e.key==='Delete'||e.key==='Backspace')act('trash');else if(e.key==='Escape'){sel=-1;render()}}
+$('#save').onclick=()=>{
+let box=stage.getBBox(),w=Math.max(405,Math.abs(box.x),Math.abs(box.x+box.width))+12,h=Math.max(275,Math.abs(box.y),Math.abs(box.y+box.height))+12
+let img=new Image(),canvas=document.createElement('canvas');canvas.width=Math.ceil(w*4);canvas.height=Math.ceil(h*4)
+img.onload=()=>{let ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);let link=document.createElement('a');link.download=state.name+'.png';link.href=canvas.toDataURL();link.click()}
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="${-w} ${-h} ${2*w} ${2*h}">${state.items.map(draw).join('')}</svg>`)}
+render()
+</script><style>
+body.play main,body.play header #fresh,body.play header #save,body:not(.play) #puzzle{display:none}
+#switch{display:flex;border-radius:15px;background:#f3f2fc;padding:4px;margin-left:24px}
+#switch button{color:#73758f;padding:10px 17px}
+body.play #goGame,body:not(.play) #goArt{color:#6545e3;background:white;box-shadow:0 2px 6px #32245a17}
+#puzzle{display:grid;grid-template-columns:284px 1fr;width:93%;max-width:1360px;gap:22px;margin:24px auto}
+#puzzle aside{min-height:auto;padding:22px}
+#levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#levels button{background:#f5f5fb;aspect-ratio:1;position:relative;padding:0;color:#636582}
+#levels button.done{background:#e0f9ef;color:#0b846d}
+#levels button.done:after{content:'✓';position:absolute;right:3px;top:0;font-size:11px}
+#levels button.current{background:#7051ee;color:white;box-shadow:0 3px 0 #5036ce}
+#progress{height:8px;border-radius:10px;background:#efedfa;overflow:hidden;margin:0 0 23px}
+#progress i{display:block;height:100%;background:#7956f7;border-radius:10px}
+#completed{font-size:14px;margin-left:auto;color:#7354e9}
+#puzzle p{line-height:1.75;color:#626681;margin:10px 0;font-size:14px;word-break:keep-all}
+#puzzle .board{height:clamp(615px,calc(100dvh - 130px),890px);min-height:0}
+#puzzle .bar{gap:10px}
+#puzzle .bar strong{font-size:21px;color:#242742}
+#leveltag{color:#6844df;background:#f0ecff;padding:7px 12px;border-radius:10px;font-weight:900}
+#hint{background:#fff5cd;color:#986013}
+#game{width:100%;height:100%;position:absolute;touch-action:none;user-select:none}
+#game polygon[data-piece]{cursor:grab}
+#game polygon[data-piece]:hover{filter:brightness(1.06)}
+#gameTools{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;border-top:1px solid #ececf5}
+#gameTools button{background:#f2f0ff;color:#5d42d4;padding:13px 16px}
+#gameTools #advance{background:#694bea;color:white}
+#note{font-weight:bold;font-size:14px;color:#666584;text-align:center;line-height:1.5;min-height:22px}
+#puzzle [hidden],#gameTools:has(#advance:not([hidden])) button:not(#advance){display:none}
+#sample{background:#f6f6fd;border-radius:15px;width:100%;height:112px;padding:10px}
+@media(max-width:1050px){#puzzle{grid-template-columns:235px 1fr;gap:12px}#puzzle aside{padding:15px}#levels{gap:5px}#gameTools{gap:5px}#gameTools button{padding:11px 8px}}
+@media(max-width:850px){#puzzle{grid-template-columns:1fr;margin:12px auto}#puzzle .board{grid-row:1;height:clamp(525px,78dvh,800px)}#puzzle aside{min-height:0}#levels{grid-template-columns:repeat(10,1fr)}#puzzle aside hr,#sample,#puzzle aside p,#puzzle aside h2:nth-of-type(2){display:none}#switch{margin:0}#switch button{padding:8px;font-size:13px}#puzzle .bar{padding:0 10px;gap:5px}#puzzle .bar strong{font-size:16px}#leveltag{padding:5px;font-size:13px}#gameTools{padding:9px 3px}#gameTools button{font-size:13px;gap:4px}#note{font-size:12px}#puzzle .bar button{font-size:13px}}
+@media(max-width:650px){header{height:auto;min-height:62px;flex-wrap:wrap;padding:9px 3.5%}#switch{order:9;width:100%}#switch button{flex:1}#levels{grid-template-columns:repeat(6,1fr)}#puzzle .board{height:clamp(496px,calc(100dvh - 145px),750px)}#gameTools svg{width:16px}#puzzle .bar button{padding:6px;gap:3px;font-size:12px}#puzzle .bar button svg{width:16px}#puzzle .bar strong{font-size:14px}#puzzle .bar{padding:0 6px}#gameTools button{padding:10px 6px}}
+</style>
+<section id="puzzle">
+<aside><h2>단계 선택 <span id="completed"></span></h2><div id="progress"><i></i></div><div id="pages"><button>1 ~ 25</button><button>26 ~ 50</button></div><div id="levels"></div><hr><h2 id="caption">목표 모양</h2><svg id="sample"></svg><p id="mission"></p></aside>
+<div class="board"><div class="bar"><span id="leveltag"></span><strong id="goal"></strong><div class="spacer"></div><button id="restart" title="처음부터 다시">다시</button><button id="hint">힌트</button></div>
+<div id="lesson" hidden><svg id="model"></svg><div><strong id="task"></strong><small id="measure"></small></div></div><div class="area grid"><svg id="game" aria-label="칠교 조각 맞추기"></svg></div>
+<div id="note" aria-live="polite"></div>
+<div id="gameTools"><button id="back" aria-label="실행 취소"></button><button id="turn">45° 돌리기</button><button id="mirror">뒤집기</button><button id="homePiece">제자리</button><button id="advance" hidden>다음 단계 →</button></div></div>
+</section>
+<script>
+$('header .brand').insertAdjacentHTML('afterend','<nav id="switch"><button id="goGame">칠교놀이</button><button id="goArt">자유 만들기</button></nav>')
+for(let [id,k] of Object.entries({back:'undo',turn:'rotate',mirror:'flip',restart:'rotate',hint:'spark'}))$('#'+id).insertAdjacentHTML('afterbegin',icon(k))
+const puzzles=[[[[0, 0], [4, 0], [2, 2]], [[4, 0], [4, 4], [2, 2]], [[0, 4], [0, 2], [2, 4]], [[0, 2], [1, 1], [2, 2], [1, 3]], [[1, 3], [3, 3], [4, 4], [2, 4]], [[3, 3], [1, 3], [2, 2]], [[0, 2], [0, 0], [1, 1]]], [[[2, 2], [6, 2], [4, 4]], [[4, 4], [0, 4], [2, 2]], [[6, 4], [4, 4], [6, 2]], [[0, 2], [1, 1], [2, 2], [1, 3]], [[1, 1], [3, 1], [4, 2], [2, 2]], [[3, 1], [1, 1], [2, 0]], [[0, 4], [0, 2], [1, 3]]], [[[0, 0], [4, 0], [2, 2]], [[0, 4], [0, 0], [2, 2]], [[2, 4], [0, 4], [2, 2]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[3, 1], [3, 3], [2, 4], [2, 2]], [[3, 3], [3, 1], [4, 2]], [[4, 0], [6, 0], [5, 1]]], [[[0, 4], [4, 4], [2, 2]], [[4, 4], [8, 4], [6, 2]], [[4, 2], [6, 2], [4, 0]], [[2, 2], [3, 3], [4, 2], [3, 1]], [[3, 3], [5, 3], [6, 2], [4, 2]], [[4, 2], [4, 0], [3, 1]], [[5, 3], [3, 3], [4, 4]]], [[[5, 4], [1, 4], [3, 2]], [[5, 0], [5, 4], [3, 2]], [[2, 1], [4, 1], [2, 3]], [[0, 3], [1, 2], [2, 3], [1, 4]], [[2, 3], [2, 1], [1, 0], [1, 2]], [[2, 4], [4, 4], [3, 5]], [[5, 4], [5, 2], [6, 3]]], [[[4, 2], [0, 2], [2, 0]], [[0, 2], [4, 2], [2, 4]], [[4, 4], [2, 4], [4, 2]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[5, 1], [5, 3], [4, 4], [4, 2]], [[2, 4], [4, 4], [3, 5]], [[2, 4], [0, 4], [1, 3]]], [[[4, 4], [0, 4], [2, 2]], [[0, 4], [0, 0], [2, 2]], [[3, 1], [3, 3], [1, 1]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[4, 0], [4, 2], [3, 3], [3, 1]], [[5, 3], [5, 5], [4, 4]], [[4, 6], [4, 4], [5, 5]]], [[[0, 1], [4, 1], [2, 3]], [[7, 2], [3, 2], [5, 0]], [[1, 4], [1, 2], [3, 4]], [[2, 3], [3, 2], [4, 3], [3, 4]], [[3, 2], [5, 2], [6, 3], [4, 3]], [[1, 2], [1, 4], [0, 3]], [[0, 3], [0, 1], [1, 2]]], [[[2, 0], [2, 4], [0, 2]], [[0, 6], [0, 2], [2, 4]], [[2, 1], [4, 1], [2, 3]], [[1, 5], [2, 4], [3, 5], [2, 6]], [[5, 2], [3, 2], [2, 3], [4, 3]], [[5, 2], [3, 2], [4, 1]], [[0, 2], [0, 0], [1, 1]]], [[[1, 0], [5, 0], [3, 2]], [[5, 0], [5, 4], [3, 2]], [[2, 3], [2, 1], [4, 3]], [[3, 4], [4, 3], [5, 4], [4, 5]], [[7, 4], [5, 4], [4, 5], [6, 5]], [[2, 1], [0, 1], [1, 0]], [[2, 3], [4, 3], [3, 4]]], [[[2, 1], [6, 1], [4, 3]], [[4, 3], [0, 3], [2, 1]], [[7, 2], [5, 2], [7, 0]], [[4, 3], [5, 2], [6, 3], [5, 4]], [[3, 3], [1, 3], [0, 4], [2, 4]], [[5, 2], [7, 2], [6, 3]], [[7, 4], [5, 4], [6, 3]]], [[[1, 7], [1, 3], [3, 5]], [[2, 0], [2, 4], [0, 2]], [[3, 7], [1, 7], [3, 5]], [[2, 4], [3, 3], [4, 4], [3, 5]], [[4, 4], [4, 6], [3, 7], [3, 5]], [[2, 4], [2, 2], [3, 3]], [[4, 6], [4, 4], [5, 5]]], [[[2, 1], [2, 5], [0, 3]], [[2, 4], [2, 0], [4, 2]], [[0, 5], [0, 3], [2, 5]], [[0, 1], [1, 0], [2, 1], [1, 2]], [[0, 5], [2, 5], [3, 6], [1, 6]], [[0, 3], [0, 1], [1, 2]], [[3, 4], [3, 6], [2, 5]]], [[[6, 4], [2, 4], [4, 2]], [[2, 4], [2, 0], [4, 2]], [[4, 4], [4, 6], [2, 4]], [[5, 3], [6, 2], [7, 3], [6, 4]], [[0, 4], [2, 4], [3, 5], [1, 5]], [[4, 2], [6, 2], [5, 3]], [[4, 6], [4, 4], [5, 5]]], [[[5, 4], [1, 4], [3, 2]], [[5, 0], [5, 4], [3, 2]], [[0, 3], [2, 3], [0, 5]], [[0, 5], [1, 4], [2, 5], [1, 6]], [[3, 2], [1, 2], [0, 3], [2, 3]], [[3, 4], [5, 4], [4, 5]], [[6, 5], [4, 5], [5, 4]]], [[[0, 5], [0, 1], [2, 3]], [[4, 5], [0, 5], [2, 3]], [[4, 5], [4, 7], [2, 5]], [[0, 1], [1, 0], [2, 1], [1, 2]], [[4, 5], [4, 3], [3, 2], [3, 4]], [[3, 2], [5, 2], [4, 3]], [[6, 3], [4, 3], [5, 2]]], [[[2, 4], [2, 0], [4, 2]], [[4, 2], [4, 6], [2, 4]], [[4, 5], [4, 3], [6, 5]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[0, 4], [2, 4], [3, 5], [1, 5]], [[6, 2], [4, 2], [5, 1]], [[2, 0], [4, 0], [3, 1]]], [[[0, 6], [0, 2], [2, 4]], [[2, 0], [2, 4], [0, 2]], [[2, 2], [4, 2], [2, 4]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[4, 2], [6, 2], [7, 3], [5, 3]], [[4, 4], [2, 4], [3, 3]], [[5, 3], [5, 5], [4, 4]]], [[[6, 2], [2, 2], [4, 0]], [[0, 0], [4, 0], [2, 2]], [[4, 2], [4, 4], [2, 2]], [[5, 1], [6, 0], [7, 1], [6, 2]], [[7, 1], [7, 3], [6, 4], [6, 2]], [[8, 4], [6, 4], [7, 3]], [[2, 4], [2, 2], [3, 3]]], [[[4, 1], [4, 5], [2, 3]], [[4, 5], [0, 5], [2, 3]], [[2, 5], [4, 5], [2, 7]], [[2, 1], [3, 0], [4, 1], [3, 2]], [[5, 2], [5, 4], [4, 5], [4, 3]], [[5, 4], [5, 6], [4, 5]], [[4, 3], [4, 1], [5, 2]]], [[[4, 0], [4, 4], [2, 2]], [[0, 0], [4, 0], [2, 2]], [[3, 5], [3, 3], [5, 5]], [[4, 4], [5, 3], [6, 4], [5, 5]], [[3, 5], [3, 3], [2, 2], [2, 4]], [[3, 5], [1, 5], [2, 4]], [[4, 3], [4, 1], [5, 2]]], [[[2, 1], [2, 5], [0, 3]], [[2, 4], [2, 0], [4, 2]], [[0, 5], [0, 3], [2, 5]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[6, 2], [4, 2], [3, 3], [5, 3]], [[0, 5], [2, 5], [1, 6]], [[3, 3], [3, 5], [2, 4]]], [[[3, 1], [3, 5], [1, 3]], [[3, 4], [3, 0], [5, 2]], [[5, 0], [5, 2], [3, 0]], [[0, 2], [1, 1], [2, 2], [1, 3]], [[2, 6], [2, 4], [1, 3], [1, 5]], [[5, 4], [3, 4], [4, 3]], [[6, 3], [4, 3], [5, 2]]], [[[2, 0], [6, 0], [4, 2]], [[4, 2], [0, 2], [2, 0]], [[1, 2], [3, 2], [1, 4]], [[4, 2], [5, 1], [6, 2], [5, 3]], [[6, 2], [6, 4], [5, 5], [5, 3]], [[6, 4], [6, 2], [7, 3]], [[6, 0], [6, 2], [5, 1]]], [[[3, 1], [3, 5], [1, 3]], [[1, 7], [1, 3], [3, 5]], [[3, 7], [1, 7], [3, 5]], [[0, 2], [1, 1], [2, 2], [1, 3]], [[4, 7], [4, 5], [3, 4], [3, 6]], [[3, 3], [3, 1], [4, 2]], [[2, 0], [2, 2], [1, 1]]], [[[1, 1], [5, 1], [3, 3]], [[1, 5], [1, 1], [3, 3]], [[6, 2], [4, 2], [6, 0]], [[1, 5], [2, 4], [3, 5], [2, 6]], [[2, 4], [4, 4], [5, 5], [3, 5]], [[2, 6], [0, 6], [1, 5]], [[4, 2], [4, 4], [3, 3]]], [[[0, 4], [0, 0], [2, 2]], [[4, 4], [0, 4], [2, 2]], [[3, 1], [3, 3], [1, 1]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[4, 0], [4, 2], [3, 3], [3, 1]], [[0, 0], [2, 0], [1, 1]], [[2, 0], [4, 0], [3, 1]]], [[[3, 3], [3, 7], [1, 5]], [[2, 4], [2, 0], [4, 2]], [[3, 6], [3, 4], [5, 6]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[0, 6], [2, 6], [3, 7], [1, 7]], [[2, 6], [0, 6], [1, 5]], [[5, 3], [5, 5], [4, 4]]], [[[3, 0], [3, 4], [1, 2]], [[3, 5], [3, 1], [5, 3]], [[1, 0], [3, 0], [1, 2]], [[4, 4], [5, 3], [6, 4], [5, 5]], [[6, 4], [6, 6], [5, 7], [5, 5]], [[2, 3], [0, 3], [1, 2]], [[5, 1], [5, 3], [4, 2]]], [[[1, 6], [1, 2], [3, 4]], [[2, 5], [2, 9], [0, 7]], [[2, 5], [4, 5], [2, 7]], [[2, 3], [3, 2], [4, 3], [3, 4]], [[2, 3], [2, 1], [1, 0], [1, 2]], [[5, 4], [3, 4], [4, 3]], [[3, 4], [5, 4], [4, 5]]], [[[1, 0], [5, 0], [3, 2]], [[6, 3], [2, 3], [4, 1]], [[6, 1], [6, 3], [4, 1]], [[0, 1], [1, 0], [2, 1], [1, 2]], [[3, 3], [5, 3], [6, 4], [4, 4]], [[2, 3], [2, 1], [3, 2]], [[6, 1], [4, 1], [5, 0]]], [[[5, 2], [1, 2], [3, 0]], [[1, 2], [5, 2], [3, 4]], [[5, 0], [5, 2], [3, 0]], [[0, 3], [1, 2], [2, 3], [1, 4]], [[6, 3], [4, 3], [3, 4], [5, 4]], [[3, 4], [1, 4], [2, 3]], [[6, 3], [4, 3], [5, 2]]], [[[4, 4], [0, 4], [2, 2]], [[4, 0], [4, 4], [2, 2]], [[3, 4], [3, 6], [1, 4]], [[1, 6], [2, 5], [3, 6], [2, 7]], [[5, 4], [5, 2], [4, 1], [4, 3]], [[1, 6], [1, 4], [2, 5]], [[4, 7], [2, 7], [3, 6]]], [[[0, 4], [0, 0], [2, 2]], [[4, 4], [0, 4], [2, 2]], [[2, 0], [2, 2], [0, 0]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[4, 4], [2, 4], [1, 5], [3, 5]], [[2, 2], [4, 2], [3, 3]], [[2, 2], [2, 0], [3, 1]]], [[[6, 2], [2, 2], [4, 0]], [[0, 0], [4, 0], [2, 2]], [[4, 2], [4, 4], [2, 2]], [[1, 3], [2, 2], [3, 3], [2, 4]], [[4, 0], [6, 0], [7, 1], [5, 1]], [[4, 4], [2, 4], [3, 3]], [[6, 0], [8, 0], [7, 1]]], [[[4, 4], [0, 4], [2, 2]], [[0, 4], [0, 0], [2, 2]], [[3, 1], [3, 3], [1, 1]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[5, 3], [5, 1], [4, 0], [4, 2]], [[0, 4], [2, 4], [1, 5]], [[0, 6], [0, 4], [1, 5]]], [[[5, 3], [1, 3], [3, 1]], [[0, 3], [4, 3], [2, 5]], [[4, 5], [2, 5], [4, 3]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[2, 7], [2, 5], [1, 4], [1, 6]], [[4, 5], [4, 3], [5, 4]], [[6, 2], [4, 2], [5, 1]]], [[[0, 4], [0, 0], [2, 2]], [[0, 0], [4, 0], [2, 2]], [[2, 4], [0, 4], [2, 2]], [[3, 1], [4, 0], [5, 1], [4, 2]], [[4, 0], [6, 0], [7, 1], [5, 1]], [[5, 1], [5, 3], [4, 2]], [[4, 2], [2, 2], [3, 1]]], [[[1, 4], [1, 0], [3, 2]], [[1, 0], [5, 0], [3, 2]], [[2, 5], [0, 5], [2, 3]], [[2, 3], [3, 2], [4, 3], [3, 4]], [[3, 6], [3, 4], [2, 3], [2, 5]], [[5, 0], [5, 2], [4, 1]], [[5, 2], [5, 0], [6, 1]]], [[[4, 2], [0, 2], [2, 0]], [[2, 0], [6, 0], [4, 2]], [[4, 2], [4, 4], [2, 2]], [[2, 4], [3, 3], [4, 4], [3, 5]], [[5, 1], [5, 3], [4, 4], [4, 2]], [[5, 5], [3, 5], [4, 4]], [[3, 3], [1, 3], [2, 2]]], [[[0, 6], [0, 2], [2, 4]], [[2, 0], [2, 4], [0, 2]], [[2, 3], [2, 1], [4, 3]], [[0, 6], [1, 5], [2, 6], [1, 7]], [[4, 3], [4, 1], [3, 0], [3, 2]], [[2, 4], [2, 6], [1, 5]], [[2, 3], [4, 3], [3, 4]]], [[[1, 1], [5, 1], [3, 3]], [[7, 3], [3, 3], [5, 1]], [[0, 2], [0, 0], [2, 2]], [[5, 1], [6, 0], [7, 1], [6, 2]], [[5, 3], [3, 3], [2, 4], [4, 4]], [[5, 3], [5, 5], [4, 4]], [[2, 4], [2, 2], [3, 3]]], [[[0, 5], [0, 1], [2, 3]], [[4, 5], [0, 5], [2, 3]], [[3, 2], [3, 4], [1, 2]], [[3, 4], [4, 3], [5, 4], [4, 5]], [[3, 5], [1, 5], [0, 6], [2, 6]], [[5, 4], [5, 6], [4, 5]], [[1, 0], [1, 2], [0, 1]]], [[[2, 1], [2, 5], [0, 3]], [[2, 5], [2, 1], [4, 3]], [[0, 1], [2, 1], [0, 3]], [[3, 2], [4, 1], [5, 2], [4, 3]], [[4, 1], [6, 1], [7, 2], [5, 2]], [[3, 2], [3, 0], [4, 1]], [[4, 5], [2, 5], [3, 4]]], [[[4, 2], [4, 6], [2, 4]], [[2, 4], [2, 0], [4, 2]], [[1, 5], [1, 3], [3, 5]], [[2, 6], [3, 5], [4, 6], [3, 7]], [[0, 6], [2, 6], [3, 7], [1, 7]], [[1, 5], [3, 5], [2, 6]], [[4, 6], [4, 8], [3, 7]]], [[[3, 1], [7, 1], [5, 3]], [[4, 2], [0, 2], [2, 0]], [[2, 2], [4, 2], [2, 4]], [[3, 3], [4, 2], [5, 3], [4, 4]], [[5, 3], [5, 5], [4, 6], [4, 4]], [[5, 5], [5, 3], [6, 4]], [[3, 5], [3, 3], [4, 4]]], [[[4, 1], [4, 5], [2, 3]], [[4, 5], [0, 5], [2, 3]], [[1, 2], [3, 2], [1, 4]], [[2, 1], [3, 0], [4, 1], [3, 2]], [[5, 4], [5, 2], [4, 1], [4, 3]], [[4, 5], [4, 3], [5, 4]], [[3, 2], [1, 2], [2, 1]]], [[[1, 4], [1, 0], [3, 2]], [[3, 2], [3, 6], [1, 4]], [[3, 0], [3, 2], [1, 0]], [[0, 5], [1, 4], [2, 5], [1, 6]], [[4, 3], [4, 5], [3, 6], [3, 4]], [[3, 3], [3, 1], [4, 2]], [[3, 1], [5, 1], [4, 2]]], [[[4, 3], [0, 3], [2, 1]], [[0, 3], [4, 3], [2, 5]], [[0, 5], [0, 3], [2, 5]], [[2, 1], [3, 0], [4, 1], [3, 2]], [[3, 2], [5, 2], [6, 3], [4, 3]], [[0, 1], [2, 1], [1, 2]], [[5, 4], [3, 4], [4, 3]]], [[[5, 4], [1, 4], [3, 2]], [[0, 4], [4, 4], [2, 6]], [[4, 6], [2, 6], [4, 4]], [[4, 3], [5, 2], [6, 3], [5, 4]], [[4, 3], [4, 1], [3, 0], [3, 2]], [[4, 3], [4, 1], [5, 2]], [[1, 7], [1, 5], [2, 6]]]]
+const titles='정사각형 지붕집 사다리꼴 큰삼각형 여우얼굴 하트 꼬마고양이 오리 강아지 번개 달리는개 앉은새 다람쥐 비행기 아기코끼리 공작새 돛단배 달리는말 낙타 춤추는새 장화 용 날갯짓 돌다리 만세 한발서기 손가방 음표 도약 깃발 전화기 모자 화살표 돛 팽이 날개 부리 들판 폭포 소용돌이 뿔 강아지풀 공룡 기러기 깃털 독수리 오두막 등산가 뛰는토끼 종이비행기'.split(' ')
+const ink=['#7861f4','#438aff','#ff6975','#ffc239','#1fc4a4','#ff9346','#e773c0']
+const game=$('#game'),sum=(p,q)=>p.map((v,i)=>v+q[i]),sub=(p,q)=>p.map((v,i)=>v-q[i]),move=(P,d)=>P.map(p=>sum(p,d))
+function bounds(P){let x=P.map(p=>p[0]),y=P.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t;return {l,t,w,h,c:[l+w/2,t+h/2]}}
+function transform(P,flip=false){let c=bounds(P).c;let a=P.map(p=>{let [x,y]=sub(p,c);return flip?[-x,y]:[(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2]});return move(a,sub(c,bounds(a).c))}
+function cross([x,y],[u,v]){return x*v-y*u}
+function size(P){return P.reduce((s,p,i)=>s+cross(p,P[(i+1)%P.length]),0)/2}
+function overlap(P,Q){
+ let A=P
+ for(let i=0;i<Q.length&&A.length;i++){
+ let a=Q[i],v=sub(Q[(i+1)%Q.length],a),s=Math.sign(size(Q)),B=[]
+ A.forEach((p,j)=>{let q=A[(j+1)%A.length],u=s*cross(v,sub(p,a)),w=s*cross(v,sub(q,a))
+ if(u>=0)B.push(p)
+ if((u>=0)!=(w>=0))B.push(sum(p,sub(q,p).map(x=>x*u/(u-w))))})
+ A=B}
+ return Math.abs(size(A))
+}
+function matches(P,Q){return Math.abs(Math.abs(size(P))-Math.abs(size(Q)))<.001&&Math.abs(overlap(P,Q)-Math.abs(size(Q)))<.001}
+let fullDate='',advanced=true
+const storeKey=()=>advanced?'tangramFourth':'tangram30',sessions={}
+try{advanced=localStorage.tangramTrack!=='practice'}catch{}
+function switchTrack(){
+ sessions[storeKey()]=clone({stars,graduate,fullDate,level,done})
+ advanced=!advanced
+ let data=sessions[storeKey()]
+ try{localStorage.tangramTrack=advanced?'fourth':'practice';data??=JSON.parse(localStorage[storeKey()])}catch{}
+ done=data?.done||[];graduate=data?.graduate||'';fullDate=data?.fullDate||'';stars=data?.stars||Array(50).fill(0)
+ while(stars.length<50)stars.push(0)
+ done.forEach(i=>stars[i] ||= 1)
+ loadQuest();openLevel(data?.level||0)
+}
+const lessons=[
+'두 조각의 윤곽을 단서로 일곱 조각을 돌리고 뒤집어 보세요.',
+'경계선 없이 그림자를 채워요. 긴 변과 뾰족한 꼭짓점을 먼저 살펴보세요.',
+'보기와 같은 모양을 빈 모눈판에 만드세요.',
+'보기를 시계 방향으로 90° 돌린 모양을 만드세요.',
+'보기의 왼쪽과 오른쪽을 바꿔 거울 모양을 만드세요.',
+'먼저 좌우로 뒤집고, 그다음 시계 방향으로 90° 돌리세요.',
+'시계 반대 방향으로 90° 돌리세요.',
+'시계 방향으로 90° 돌린 다음 좌우로 뒤집으세요.',
+'위아래로 뒤집고 시계 방향으로 180° 돌리세요.',
+'좌우로 뒤집고 시계 방향으로 90° 돌린 다음 위아래로 뒤집으세요.'
+]
+function mapGoal([x,y],n){
+ if(!advanced)return [x,y]
+ if(n>=45)return [-y,x]
+ if(n>=40)return [-x,y]
+ if(n>=35)return [y,x]
+ if(n>=30)return [y,-x]
+ if(n>=20)x=-x
+ return (n>=15&&n<20)||n>=25?[-y,x]:[x,y]
+}
+function graph(w,h){
+ let s='<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" fill="#f6f4ff" stroke="#9b8ae4" stroke-width=".055"/>'
+ for(let i=1;i<w;i++)s+='<path d="M'+(i-w/2)+' '+(-h/2)+'v'+h+'" stroke="#c7c3e8" stroke-width=".032"/>'
+ for(let j=1;j<h;j++)s+='<path d="M'+(-w/2)+' '+(j-h/2)+'h'+w+'" stroke="#c7c3e8" stroke-width=".032"/>'
+ return s
+}
+function lesson(n,model,b){
+ $('#course').value=advanced?'fourth':'practice'
+ $('#lesson').hidden=!advanced||n<10
+ $('#mission').textContent=lessons[Math.floor(n/5)]
+ let {w,h}=bounds(target.flat())
+ $('#task').textContent=lessons[Math.floor(n/5)]
+ $('#model').setAttribute('viewBox',[-b.w/2-.15,-b.h/2-.15,b.w+.3,b.h+.3].join(' '))
+ $('#model').innerHTML=(n>=40?'':graph(b.w,b.h))+model.map(P=>poly(P,'#6751ca','stroke="#6751ca" stroke-width=".05"')).join('')+
+ (n>=40?'':graph(b.w,b.h)).replace('fill="#f6f4ff"','fill="none" opacity=".65"')
+ $('#sample').setAttribute('viewBox',$('#model').getAttribute('viewBox'))
+ $('#sample').innerHTML=$('#model').innerHTML
+ $('#caption').textContent=n<10?'목표 모양':'보기'
+ $('#measure').textContent='완성할 모눈판  '+w+'칸 × '+h+'칸'
+}
+function fourthBackground(){
+ let {w,h}=bounds(target.flat()),blank=level>=10
+ let s=blank?graph(w,h):''
+ if(!blank||guide)s+=target.map(P=>poly(P,'#d7d5f3','stroke="#d7d5f3" stroke-width=".06"')).join('')
+ let count=level<5?2:0
+ if(guide)count+=blank?hints-1:hints
+ return s+target.slice(0,count).map(P=>poly(P,'#b6afe7','stroke="white" stroke-width=".055"')).join('')
+}
+
+let level=0,done=[],target,parts,initial,order,picked=-1,undoGame=[],won=false,guide=false,motion=null,portrait,box,layoutKey='',startP
+try{let data=JSON.parse(localStorage[storeKey()]);if(data){done=data.done;level=data.level}}catch{}
+function persist(){if(match)return;try{localStorage[storeKey()]=JSON.stringify({done,level,stars,graduate,fullDate,quest})}catch{}}
+function poly(P,fill,attr=''){return '<polygon points="'+P.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" '+attr+'/>'}
+function launch(n){
+ started=performance.now();$("#notice").hidden=true
+ hints=0;level=n;won=guide=false;motion=null;undoGame=[];picked=-1;order=[0,1,2,3,4,5,6]
+ let b=bounds(puzzles[n].flat());target=puzzles[n].map(P=>move(P,b.c.map(x=>-x)))
+ let model=target;target=model.map(P=>P.map(p=>mapGoal(p,n)))
+ startP=target.map((P,i)=>{if((advanced||n>=20)&&i===4)P=transform(P,true)
+ let turns=advanced?1+2*((n+i*3)%4):n<5?0:n<10?(i<n-4?2:0):n<15?2*((i+n)%3+1):1+(i*3+n)%7
+ while(turns--)P=transform(P);return P})
+ parts=null;resizePuzzle();persist()
+ $('#goal').textContent=titles[n];$('#leveltag').textContent=(n+1)+'단계'
+ $('#sample').setAttribute('viewBox',[-b.w/2-.1,-b.h/2-.1,b.w+.2,b.h+.2].join(' '))
+ $('#sample').innerHTML=target.map(P=>poly(P,'#53488a','stroke="#53488a" stroke-width=".06"')).join('')
+ $('#mission').textContent=['색이 같은 자리에 조각을 끌어 놓아요.','테두리를 보고 방향이 다른 조각을 돌려요.','선이 없는 부분은 어떤 조각으로 채울까요?','45°씩 돌려서 남은 윤곽을 채워요.','평행사변형을 뒤집어 그림자에 맞춰요.','빈 공간을 남겨 두고 복잡한 윤곽을 완성해요.'][Math.floor(n/5)]
+ $('#caption').textContent='목표 모양'
+ $('#lesson').hidden=true
+ $('#course').value=advanced?'fourth':'practice'
+ if(advanced)lesson(n,model,b)
+ resizePuzzle()
+ paintGame()
+}
+function resizePuzzle(){
+ let r=game.getBoundingClientRect();if(!r.width||!r.height||!startP)return
+ let old=initial;portrait=r.width/r.height<1.18
+ let trays=[[0,2,5],[1,3,4,6]],length=0,depth=0
+ const dims=P=>{let {w,h}=bounds(P);return portrait?[w,h]:[h,w]}
+ let lengths=trays.map(ids=>ids.reduce((s,i)=>s+dims(startP[i])[0]+.42,0))
+ let b=bounds(target.flat());length=Math.max(...lengths,(portrait?b.w:b.h)+1,8)
+ let mid=Math.max(5,(portrait?b.h:b.w)+1.3)
+ depth=Math.max(...startP.map(P=>dims(P)[1]))+.55
+ let W=mid+2*depth,H=length;if(portrait)[W,H]=[H,W]
+ box=[W,H];game.setAttribute('viewBox',[-W/2,-H/2,W,H].join(' '))
+ initial=[]
+ trays.forEach((ids,j)=>{let pos=-lengths[j]/2;ids.forEach(i=>{let P=startP[i],[l,d]=dims(P),c=[(j-.5)*(mid+depth),pos+l/2+.21];pos+=l+.42;if(portrait)c.reverse();initial[i]=move(P,sub(c,bounds(P).c))})})
+ if(!parts)parts=clone(initial)
+ else if(old)for(let a of [parts,...undoGame.map(h=>h.parts)])a.forEach((P,i)=>{if(matches(P,old[i]))a[i]=initial[i];else a[i]=clampP(P)})
+ paintGame()
+}
+function clampP(P){let b=bounds(P);return move(P,b.c.map((x,i)=>{let m=(box[i]-(i?b.h:b.w))/2-.04;return Math.max(-m,Math.min(m,x))-x}))}
+function paintGame(){
+ if(!parts)return
+ let lines=guide||level<10?7:level<15?4:level<20?2:0
+ game.innerHTML=(advanced?fourthBackground():target.map(P=>poly(P,'#d9d8ed','stroke="#d9d8ed" stroke-width=".055"')).join('')+
+ target.slice(0,lines).map((P,i)=>poly(P,guide||level<5?ink[i]+'88':'transparent','stroke="white" stroke-width=".055" stroke-linejoin="round"')).join(''))+
+ order.map(i=>poly(parts[i],ink[i],`data-piece="${i}" stroke="${picked===i?'#302465':'#fff'}" stroke-width="${picked===i?.075:.035}" stroke-linejoin="round"`)).join('')
+}
+function refresh(){
+ rewards()
+ paintGame()
+ $('#levels').querySelectorAll('button').forEach((b,i)=>b.className=(i===level?'current ':'')+(done.includes(i)?'done':''))
+ $('#progress i').style.width=done.length/50*100+'%';$('#completed').textContent=done.length+' / 50 완료'
+ for(let id of ['turn','mirror','homePiece'])$('#'+id).disabled=picked<0||won
+ $('#back').disabled=!undoGame.length||won
+ $('#hint').disabled=won;$('#hint').lastChild.textContent=level<5?'한 조각 힌트':guide?'힌트 끄기':'힌트'
+ $('#advance').hidden=!won
+ $('#advance').textContent=done.length===50?'수료증 받기':level===49?'남은 단계 →':'다음 단계 →'
+ $('#note').textContent=won?'참 잘했어요! '+(level+1)+'단계 완성!':guide?'색과 선을 보고 조각의 방향을 맞춰 보세요.':level<5?'같은 색 자리로 조각 7개를 옮겨 보세요.':level>=20?'평행사변형은 뒤집어서 맞춰 보세요.':'조각을 선택하고 돌려서 그림자를 채워 보세요.'
+ if(advanced){
+ $('#hint').disabled=won||hints>=2
+ $('#hint').lastChild.textContent='힌트 '+(2-hints)
+ if(!won)$('#note').textContent=level<10?lessons[Math.floor(level/5)]:level>=40?'모눈선이 없는 보기에서 변의 길이를 짐작해 보세요.':'보기의 한 칸과 모눈판의 한 칸은 같은 크기로 생각하세요.'
+ }
+ if(won&&!match)$('#note').textContent='★'.repeat(lastStars)+'  '+(level+1)+'단계 완성! '+(grew?'별이 Lv.'+(rank()+1)+'로 성장!':'최고 기록 ★'+stars[level])
+}
+function checkGame(){
+ won=parts.every((P,i)=>Math.abs(size(P))-target.reduce((s,Q)=>s+overlap(P,Q),0)<.0001&&parts.slice(0,i).every(Q=>overlap(P,Q)<.0001))
+ if(won){picked=-1;guide=false;rewardWin()}
+ refresh()
+ if(match)$('#note').textContent='친구 대결 · 힌트 없이 빠르게 맞춰 보세요!'
+ else if(won)$('#note').textContent='★'.repeat(lastStars)+'  '+(level+1)+'단계 완성! '+(grew?'별이 Lv.'+(rank()+1)+'로 성장!':'최고 기록 ★'+stars[level])
+}
+function snap(P){
+ let c=bounds(P).c,options=[]
+ if(!advanced)for(let Q of target){
+ let d=sub(bounds(Q).c,c)
+ if(Math.hypot(...d)<(guide||level<5?.85:.54)&&matches(move(P,d),Q))options.push(d)}
+ if(options.length)return move(P,options.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0])
+ let d=sub(target[0][0],P[0]).map(x=>x-Math.round(x))
+ return clampP(move(P,d))
+}
+function remember(){undoGame.push(clone({parts,order,picked}));if(undoGame.length>100)undoGame.shift()}
+function pointGame(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(game.getScreenCTM().inverse());return [p.x,p.y]}
+game.onpointerdown=e=>{
+ if(won||motion||e.button!==0)return
+ let p=pointGame(e),i=e.target.dataset.piece
+ if(i===undefined){if(picked>=0){remember();let P=parts[picked];parts[picked]=snap(move(P,sub(p,bounds(P).c)));checkGame()}return}
+ picked=+i;order=order.filter(j=>j!==picked).concat(picked);motion={id:e.pointerId,p,P:parts[picked]};game.setPointerCapture(e.pointerId);refresh()
+}
+game.onpointermove=e=>{if(!motion||motion.id!==e.pointerId)return;let d=sub(pointGame(e),motion.p)
+ if(!motion.moved){if(Math.hypot(...d)<.09)return;remember();motion.moved=true}
+ parts[picked]=clampP(move(motion.P,d));paintGame()}
+game.onlostpointercapture=e=>{if(!motion||motion.id!==e.pointerId)return;if(motion.moved)parts[picked]=snap(parts[picked]);motion=null;checkGame()}
+for(let key of ['turn','mirror','homePiece'])$('#'+key).onclick=()=>{if(motion||picked<0)return;remember();parts[picked]=key==='homePiece'?initial[picked]:snap(transform(parts[picked],key==='mirror'));checkGame()}
+$('#hint').onclick=()=>{
+ if(motion||match)return
+ if(advanced){
+ if(hints<2){hints++;guide=true;refresh()}
+ return
+ }
+ if(!guide)hints++
+ if(level<5){
+ let i=target.findIndex((Q,j)=>!matches(parts[j],Q))
+ if(i<0)return
+ remember();picked=i;parts[i]=clone(target[i]);order=order.filter(j=>j!==i).concat(i);checkGame()
+ }else{guide=!guide;refresh()}
+}
+$('#back').onclick=()=>{if(motion||!undoGame.length)return;({parts,order,picked}=undoGame.pop());refresh()}
+function pageLevels(p){
+ document.querySelectorAll('#levels button').forEach((b,i)=>b.hidden=Math.floor(i/25)!==p)
+ document.querySelectorAll('#pages button').forEach((b,i)=>b.classList.toggle('on',i===p))
+}
+document.querySelectorAll('#pages button').forEach((b,i)=>b.onclick=()=>pageLevels(i))
+function openLevel(n){launch(n);refresh();pageLevels(Math.floor(n/25))}
+$('#restart').onclick=()=>openLevel(level)
+$('#advance').onclick=()=>{if(done.length===50)certificate();else openLevel(level===49?titles.findIndex((_,i)=>!done.includes(i)):level+1)}
+titles.forEach((t,i)=>button('#levels',i+1,(i+1)+'단계 '+t,()=>{openLevel(i);$('#puzzle').scrollIntoView({block:'start'})}))
+let artHelp=$('#help').onclick,artKeys=document.onkeydown
+function mode(play){
+ document.body.classList.toggle('play',play)
+ $('#help').onclick=play?()=>modal('칠교놀이 방법',(advanced?'<b>4학년 도전</b><p>1~5단계는 두 조각의 경계, 6~10단계는 전체 그림자만 보여요. 11단계부터는 보기를 읽고 빈 모눈판에 놓아요. 16단계부터 회전, 21단계부터 좌우 뒤집기, 26단계부터 여러 동작을 순서대로 적용해요. 41단계부터 보기의 모눈선이 사라져요.</p>힌트는 두 번까지 쓸 수 있어요. 한 번 쓸 때마다 별이 하나씩 줄어요. 기초 연습과 기록은 따로 저장돼요.<p></p>':'')+'크기가 다른 삼각형 5개와 정사각형 1개, 평행사변형 1개로 그림자를 빈틈없이 채워요.<p>조각을 끌어 놓거나 조각을 고른 뒤 놓을 자리의 가운데를 눌러요. 선택한 조각을 45°씩 돌리거나 뒤집을 수 있어요.</p>모험 지도에서 10단계마다 보스에게 도전해 보세요. 별을 모으면 망토를, 보스에게 이기면 모자를 받아요. 배지 메뉴에서 업적을 확인할 수 있어요.<p>조각이 겹치면 완성되지 않아요.</p> 어려울 때는 힌트를 켜 보세요. 완료한 단계는 이 브라우저에 기록돼요.'):artHelp
+ document.onkeydown=play?e=>{if(!dlg.open&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('#back').click()}}:artKeys
+ if(play){if(!parts)openLevel(level);else resizePuzzle()}else view()
+}
+$('#goArt').onclick=()=>mode(false);$('#goGame').onclick=()=>mode(true)
+new ResizeObserver(resizePuzzle).observe(game)
+</script>
+<style>
+body:not(.play) #duel,body:not(.play) #buddy,[hidden]#clockRow,body.dueling #puzzle aside,body.dueling #hint,body.dueling #restart,body.dueling #switch,body.dueling #help,body.dueling #buddy,body.dueling #advance{display:none}
+body.dueling #puzzle{grid-template-columns:1fr;max-width:1080px}
+#duel{background:#7051ee;color:white;padding:12px 17px}
+#buddy{background:#f5f1ff;padding:4px 12px 4px 5px;gap:6px;color:#6543cc}
+#buddy svg{width:47px;height:47px}
+#buddy small{display:block;color:#795900;margin-top:3px}
+#levels button.done:after{content:attr(data-stars);top:auto;bottom:1px;right:0;width:100%;font-size:10px;letter-spacing:-1px;color:#b67500}
+#levels button.done{padding-bottom:9px}
+#levels button.current:after{color:#ffdc55}
+#award{width:100%;background:#f4f1ff;color:#6544ce;margin-top:12px}
+#award.ready{background:#ffdf71;color:#684309}
+#puzzle aside hr{margin:13px 0}
+#sample{height:82px}
+#puzzle aside{overflow:auto}
+#clockRow{display:flex;align-items:center;gap:10px;font-weight:bold;color:#6545df;margin-left:auto;font-variant-numeric:tabular-nums}
+#pop{width:min(450px,94vw);text-align:center;padding:24px}
+#pop h2{justify-content:center;font-size:22px;margin-bottom:10px}
+#pop p{color:#66647d;font-size:14px;word-break:keep-all}
+#pop .row{justify-content:center;flex-wrap:wrap}
+#pop label{display:block;text-align:left;margin:10px 0;font-weight:700}
+#pop input,#pop select{display:block;box-sizing:border-box;width:100%;font:inherit;border:1px solid #ddd8f1;border-radius:10px;padding:9px;margin-top:4px;background:white;color:inherit}
+#pop:has(canvas){width:min(770px,95vw,calc(130dvh - 320px));min-width:min(94vw,380px)}#pop canvas{width:100%;display:block;border-radius:8px}
+#pop .pet{width:120px}
+#pop .ranks{display:flex;justify-content:space-around;margin:12px 0;background:#f6f4ff;border-radius:16px;padding:10px;font-size:12px}
+.ranks svg{width:100%;display:block}
+#pop .score{padding:13px;background:#f3efff;margin:10px auto;border-radius:13px;color:#5c41bd;font-weight:bold}
+#pop .solid{padding:11px 16px}
+@media(max-width:1050px){header{gap:7px}#switch{margin:0}#switch button{padding:8px}#duel{padding:10px}#buddy{font-size:13px}#buddy svg{width:38px;height:38px}}
+@media(max-width:850px){body.play header{height:auto;min-height:66px;flex-wrap:wrap;padding:7px 3.5%}body.play header #help span{display:none}#buddy{padding:2px 6px}#duel{font-size:13px}#puzzle aside{overflow:visible}}
+@media(max-width:650px){body.play header .brand{font-size:16px}body.play header .brand svg{width:27px}#buddy{padding:1px 5px!important;font-size:11px;gap:3px}#buddy svg{width:31px;height:35px}#duel{padding:8px 6px!important;font-size:12px}body.play header{gap:4px}body.play header #help{padding:3px!important}#clockRow{font-size:12px;gap:4px}#pop{padding:18px}}
+@media(max-width:380px){body.play header .brand{font-size:0;gap:0}#clockRow{flex-direction:column}}
+</style>
+<dialog id="pop"></dialog>
+<script>
+$('#help').insertAdjacentHTML('beforebegin','<select id="course" aria-label="난이도"><option value="fourth">4학년 도전</option><option value="practice">기초 연습</option></select><button id="buddy" title="별이 성장 기록"></button><button id="duel">친구 대결</button>')
+$('#mission').insertAdjacentHTML('afterend','<button id="award">완주 수료증</button><button id="early" hidden>30단계 수료증</button>')
+$('#goal').insertAdjacentHTML('afterend','<div id="clockRow" hidden><span></span><time></time></div>')
+const pop=$('#pop'),thresholds=[0,6,18,35,60,90,120,150],ranks=['새싹','꼬마','탐험가','용사','왕자','전설','별지기','은하수']
+let stars=Array(50).fill(0),hints=0,lastStars=0,match=null,ticker,graduate='',solo,grew=false
+try{let data=JSON.parse(localStorage[storeKey()]);if(data?.stars)stars=data.stars;graduate=data?.graduate||'';fullDate=data?.fullDate||''}catch{}
+while(stars.length<50)stars.push(0)
+ done.forEach(i=>stars[i] ||= 1)
+const total=()=>stars.reduce((a,b)=>a+b,0),rank=()=>thresholds.filter(n=>n<=total()).length-1
+function pet(n){
+return `<svg viewBox="0 0 100 100" aria-hidden="true">${n>=6?'<path d="M3 46 Q-4 88 38 81L59 80Q104 89 97 46L72 66H28Z" fill="#45cde9"/>':''}
+${n>=7?'<path d="M15 6L21 16L11 21L6 11Z M85 4L92 12L85 20L78 12Z" fill="#f077c1"/>':''}
+<ellipse cx="50" cy="91" rx="36" ry="6" fill="#ded6fa"/>
+${n>=3?'<path fill="#f46584" d="M27 51 1 87 51 80 98 87 73 51Z"/>':''}
+<g fill="#7053db"><ellipse cx="32" cy="86" rx="12" ry="7"/><ellipse cx="68" cy="86" rx="12" ry="7"/></g>
+<path fill="#9576ff" d="M13 60Q11 25 48 23Q86 21 87 60Q90 86 50 86Q10 86 13 60"/>
+<ellipse cx="50" cy="62" rx="30" ry="21" fill="#fff8ee"/>
+<path d="M36 54v6m28-6v6M45 63q5 7 10 0" fill="none" stroke="#332650" stroke-linecap="round" stroke-width="4"/>
+<path d="M27 64h4m38 0h4" stroke="#ff96ae" stroke-width="5" stroke-linecap="round"/>
+${n<4?'<path d="M50 29Q25 29 26 10Q48 8 50 25Q52 6 74 6Q75 26 50 29" fill="#29c797"/>':'<path d="M29 31 23 8 40 18 50 2 61 18 78 8 72 31Z" fill="#ffbe26"/><circle cx="50" cy="21" r="5" fill="#ff6963"/>'}
+${n>=1?'<path d="M39 81 74 93 68 81 32 91Z" fill="#ff6277"/><circle cx="50" cy="85" r="6" fill="#ffbc32"/>':''}
+${n>=2?'<path d="M7 19 10 27 18 30 10 33 7 41 4 33 0 30 4 27Z" fill="#ffb825"/>':''}
+${n>=5?'<path d="M88 18 92 31 100 34 92 38 88 50 84 38 75 34 84 31Z" fill="#ffb825"/><path d="M16 45Q50 35 84 45" stroke="#ffd457" stroke-width="5" fill="none"/>':''}</svg>`
+}
+function rewards(){
+ syncQuest()
+ let n=rank()
+ $('#buddy').innerHTML=dressed()+'<div>별이 Lv.'+(n+1)+'<small>★ '+total()+' / 150</small></div>'
+ $('#levels').querySelectorAll('button').forEach((b,i)=>{b.dataset.stars='★'.repeat(stars[i]);b.setAttribute('aria-label',b.title+' 별 '+stars[i]+'개')})
+ $('#early').hidden=done.length<30;$('#award').classList.toggle('ready',done.length===50)
+ $('#award').textContent=done.length===50?'수료증 만들기':'50단계 수료증 · '+done.length+'/50'
+}
+function popup(title,content,buttons,locked=false){
+ pop.innerHTML='<h2></h2>'+content+'<div class="row"></div>';$('#pop h2').textContent=title
+ for(let [text,fn,cls] of buttons){let b=button('#pop .row','',text,()=>fn?fn():pop.close());b.textContent=text;b.className=cls||''}
+ pop.oncancel=e=>{if(locked)e.preventDefault()}
+ if(!pop.open)pop.showModal()
+}
+$('#buddy').onclick=()=>{
+ let n=rank()
+ popup(ranks[n]+' 별이 · Lv.'+(n+1),'<div class="ranks">'+thresholds.map((t,i)=>'<div style="opacity:'+(i<=n?1:.44)+'">'+pet(i)+t+'★</div>').join('')+'</div><strong>모은 별 '+total()+'개 · '+(n<7?'다음 성장까지 '+(thresholds[n+1]-total())+'개':'최고 레벨!')+'</strong><p>힌트 없이 완성하면 별 3개, 힌트 한 번은 2개, 두 번 이상은 1개를 받아요. 단계마다 가장 높은 기록만 남아요.</p><p>별 개수와 관계없이 50단계를 모두 풀면 수료증을 받을 수 있어요.</p>',[['닫기'],['꾸미기',closet],['수료증',()=>certificate(),'solid']])
+}
+function rewardWin(){
+ if(match){finishTurn();return}
+ let prior=badges().filter(b=>b[2]).length;let old=rank();lastStars=Math.max(1,3-hints);stars[level]=Math.max(stars[level],lastStars)
+ grew=rank()>old
+ if(!done.includes(level))done.push(level)
+ if(done.length===50&&!fullDate)fullDate=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})
+ if(done.length>=30&&!graduate)graduate=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})
+ celebrate(prior);persist()
+}
+function certificate(count=done.length===50?50:30,special=false){
+ if(special&&total()!==150)return
+ if(done.length<count){popup('완주 수료증','<p>서로 다른 '+(count-done.length)+'단계를 더 완성하면 이름이 담긴 수료증을 받을 수 있어요.</p>',[['닫기'],['남은 단계 풀기',()=>{pop.close();openLevel(stars.indexOf(0));game.scrollIntoView({block:'center'})},'solid']]);return}
+ if(!graduate){graduate=new Date().toLocaleDateString('ko-KR');persist()}
+ if(count===50&&!fullDate){fullDate=new Date().toLocaleDateString('ko-KR');persist()}
+ popup(special?'황금 칠교 마스터를 축하해요!':count+'단계 완주를 축하해요!', '<canvas width="3508" height="2480" aria-label="수료증 미리보기"></canvas><label>수료자 이름<input maxlength="16" placeholder="이름을 비우면 직접 쓸 수 있어요"></label>',[['닫기'],['PNG 저장',()=>saveCert('png')],['PDF 저장',()=>saveCert('pdf'),'solid']])
+ const canvas=$('#pop canvas'),g=canvas.getContext('2d'),input=$('#pop input')
+ function saveCert(ext){
+  const a=document.createElement('a')
+  a.download=special?'황금_칠교_마스터.'+ext:'칠교놀이_'+count+'단계_수료증.'+ext
+  a.href=ext==='pdf'?URL.createObjectURL(pagePDF(canvas)):canvas.toDataURL()
+  document.body.append(a);a.click();a.remove()
+  if(ext==='pdf')setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }
+ g.scale(canvas.width/1754,canvas.height/1240)
+ const navy=special?'#613805':'#192d53',gold='#b27b25',paper=special?'#fff6d7':'#fffcf3',cx=877
+ const foil=g.createLinearGradient(0,0,1754,720)
+ ;['#95601b','#eac77b','#a06a1a','#f0ce86','#9d651b'].forEach((c,i)=>foil.addColorStop(i/4,c))
+ function path(points,c,stroke=0){
+  g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y))
+  if(stroke){g.strokeStyle=c;g.lineWidth=stroke;g.stroke()}
+  else{g.closePath();g.fillStyle=c;g.fill()}
+ }
+ function disk(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}
+ function textLine(t,x,y,s,c=navy,w=1250,f='sans-serif',weight=700){
+  g.font=weight+' '+s+'px '+f;g.fillStyle=c;g.textAlign='center';g.fillText(t,x,y,w)
+ }
+ function spark(x,y,r,c=gold){path([[x,y-r],[x+r*.28,y-r*.25],[x+r,y],[x+r*.28,y+r*.25],[x,y+r],[x-r*.28,y+r*.25],[x-r,y],[x-r*.28,y-r*.25]],c)}
+ function renderCert(){
+  g.fillStyle=paper;g.fillRect(0,0,1754,1240)
+  for(const [m,c,w] of [[39,navy,13],[54,foil,4],[74,foil,2]]){
+   g.strokeStyle=c;g.lineWidth=w;g.strokeRect(m,m,1754-2*m,1240-2*m)
+  }
+  for(let i=0;i<4;i++){
+   g.save();g.translate(i%2?1680:74,i>1?1166:74);g.scale(i%2?-1:1,i>1?-1:1)
+   path([[0,0],[260,0],[0,260]],navy)
+   path([[0,0],[120,0],[60,60]],'#397b9e')
+   path([[0,0],[60,60],[0,120]],'#269b9b')
+   path([[120,0],[180,60],[120,120],[60,60]],'#dbac51')
+   path([[0,120],[60,180],[0,240]],'#dc724f')
+   path([[0,269],[269,0]],gold,3)
+   spark(104,187,12);spark(188,102,12);g.restore()
+  }
+  for(let d of [-1,1]){
+   g.save();g.translate(cx,209);g.scale(d,1)
+   path([[16,50],[83,26],[127,147],[81,128],[57,164]],'#284778')
+   path([[65,63],[98,141]],'#e3b964',4)
+   g.strokeStyle=gold;g.lineWidth=3;g.beginPath();g.moveTo(104,103);g.quadraticCurveTo(208,54,165,-72);g.stroke()
+   for(let i=0;i<8;i++){
+    let t=i/8,x=104*(1-t)**2+416*t*(1-t)+165*t*t,y=103*(1-t)**2+108*t*(1-t)-72*t*t
+    for(let j of [-1,1]){
+     g.save();g.translate(x,y);g.rotate(.95-t*1.32+j*.65)
+     g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-15,-19,0,-36);g.quadraticCurveTo(14,-17,0,0);g.fillStyle=i%2?'#d5a852':gold;g.fill();g.restore()
+    }
+   }
+   spark(253,1,14);spark(286,-28,7);spark(278,36,6)
+   g.restore()
+  }
+  path(Array.from({length:80},(_,i)=>{let a=i*Math.PI/40,r=i%2?102:111;return [cx+r*Math.cos(a),209+r*Math.sin(a)]}),'#c89134')
+  disk(cx,209,95,'#f4d48e');disk(cx,209,88,navy);disk(cx,209,80,'#e3bd68');disk(cx,209,78,navy)
+  textLine(special?'150':String(count),cx,224,special?71:82,'#ffe5a5',140,'Georgia,serif')
+  textLine(special?'★ ★ ★':'단 계',cx,263,23,'#ffe5a5');spark(cx,155,10,'#ffe5a5')
+  textLine(advanced?'칠교놀이   ·   4학년 도전':'칠교놀이   ·   기초 연습',cx,421,34,'#93601e')
+  textLine(special?'황금 칠교 마스터': '완 주 수 료 증',cx,552,105,special?foil:navy,1100,'"Noto Serif CJK KR","Batang",serif')
+  textLine(input.value.trim(),cx,702,68,'#214a73',885)
+  path([[413,737],[1341,737]],foil,2.5);spark(401,737,9);spark(1353,737,9)
+  textLine(special?'50단계를 모두 힌트 없이 완성하고 별 150개를 모았습니다.':'일곱 조각을 돌리고 뒤집어 '+count+'단계의 모양을 모두 완성했습니다.',cx,829,39,navy,1330,'sans-serif',500)
+  textLine('다양한 풀이를 찾아낸 창의력과 끝까지 도전한 끈기를 칭찬합니다.',cx,893,39,navy,1330,'sans-serif',500)
+  textLine(special?quest.date:count===50?fullDate:graduate,cx,1005,34,'#685535',840,'sans-serif',500)
+  textLine('모양 놀이터',cx,1102,47,navy)
+  for(let d of [-1,1]){
+   path([[cx+d*174,1084],[cx+d*310,1084]],foil,2)
+   spark(cx+d*325,1084,8)
+  }
+  for(const [idx,x,y] of [[4,317,1014],[49,1434,1010]]){
+   let b=bounds(puzzles[idx].flat()),k=200/Math.max(b.w,b.h)
+   puzzles[idx].forEach((P,i)=>{
+    let pts=P.map(([a,v])=>[x+(a-b.c[0])*k,y+(v-b.c[1])*k])
+    path(pts,['#315787','#279c9c','#d77753','#e5b253','#397a9f','#e49555','#203a62'][i])
+    path([...pts,pts[0]],paper,2)
+   })
+   spark(x-105,y-63,13);spark(x+96,y+40,9)
+  }
+ }
+ input.oninput=renderCert;renderCert();input.focus()
+}
+// Embed the full-resolution artwork in a single landscape A4 PDF.
+function pagePDF(canvas){
+ const image=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.97).split(',')[1]),c=>c.charCodeAt(0))
+ const chunks=[],offsets=[0],encoder=new TextEncoder()
+ let length=0
+ function put(data){let chunk=typeof data==='string'?encoder.encode(data):data;chunks.push(chunk);length+=chunk.byteLength}
+ function obj(n,body,stream){
+  offsets[n]=length;put(n+' 0 obj\n<< '+body)
+  if(stream){put(' /Length '+stream.length+' >>\nstream\n');put(stream);put('\nendstream')}
+  else put(' >>')
+  put('\nendobj\n')
+ }
+ put('%PDF-1.4\n%âãÏÓ\n')
+ obj(1,'/Type /Catalog /Pages 2 0 R')
+ obj(2,'/Type /Pages /Count 1 /Kids [3 0 R]')
+ obj(3,'/Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Art 4 0 R >> >> /Contents 5 0 R')
+ obj(4,'/Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',image)
+ obj(5,'',encoder.encode('q 841.89 0 0 595.28 0 0 cm /Art Do Q'))
+ const start=length
+ put('xref\n0 6\n0000000000 65535 f \n')
+ offsets.slice(1).forEach(n=>put(String(n).padStart(10,'0')+' 00000 n \n'))
+ put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(chunks,{type:'application/pdf'})
+}
+$('#award').onclick=()=>certificate(50)
+$('#early').onclick=()=>certificate(30)
+const seconds=n=>(n/100).toFixed(2)+'초'
+function duelSetup(){
+ popup('친구와 대결하기','<p>한 기기에서 같은 문제를 번갈아 풀어요. 힌트 없이 더 빨리 완성한 친구가 이겨요. 대결은 개인 별과 진도에 영향을 주지 않아요.</p><label>도전 단계<select>'+titles.map((t,i)=>'<option value="'+i+'">'+(i+1)+'단계 · '+t+'</option>').join('')+'</select></label><label>첫 번째 친구<input maxlength="8" placeholder="친구 1"></label><label>두 번째 친구<input maxlength="8" placeholder="친구 2"></label>',[['취소'],['대결 준비',()=>{
+ let names=Array.from(pop.querySelectorAll('input'),(x,i)=>x.value.trim()||'친구 '+(i+1))
+ if(names[0]===names[1])names=names.map((x,i)=>x+' '+(i+1))
+ solo=clone({level,parts,initial,order,picked,undoGame,guide,won,hints,lastStars,grew,started})
+ solo.pause=performance.now();match={names,stage:+$('#pop select').value,scores:[]};document.body.classList.add('dueling');$('#duel').textContent='대결 종료';$('#clockRow').hidden=false;prepareTurn()
+ },'solid']])
+ $('#pop select').value=level
+}
+function prepareTurn(){
+ let i=match.scores.length,name=match.names[i]
+ openLevel(match.stage)
+ $('#clockRow span').textContent=name;$('#clockRow time').textContent='0.00초'
+ popup(name+' 차례',pet(rank()).replace('<svg ','<svg class="pet" ')+'<p>'+(i?'첫 번째 기록은 '+seconds(match.scores[0])+'예요. 기기를 넘겨주세요.':'준비되면 시작을 눌러 주세요.')+'<br>시작과 동시에 시간이 흘러요.</p>',[['그만하기',endMatch],['시작',()=>{pop.close();match.start=performance.now();ticker=setInterval(()=>$('#clockRow time').textContent=seconds(Math.round((performance.now()-match.start)/10)),50)},'solid']],true)
+}
+function finishTurn(){
+ clearInterval(ticker);let time=Math.round((performance.now()-match.start)/10)
+ match.scores.push(time);$('#clockRow time').textContent=seconds(time)
+ if(match.scores.length===1){popup('첫 번째 도전 성공!', '<div class="score">'+seconds(time)+'</div><p>두 번째 친구에게 기기를 넘겨주세요.</p>',[['대결 종료',endMatch],['다음 친구 준비',prepareTurn,'solid']],true);return}
+ let [a,b]=match.scores
+ popup(a===b?'무승부!':match.names[a<b?0:1]+' 승리!', '<div class="score"></div><div class="score"></div><p>두 친구 모두 '+(level+1)+'단계를 완성했어요.</p>',[['대결 종료',endMatch],['다시 대결',()=>{match.scores=[];prepareTurn()},'solid']],true)
+ pop.querySelectorAll('.score').forEach((el,i)=>el.textContent=match.names[i]+' · '+seconds(match.scores[i]))
+}
+function endMatch(){
+ clearInterval(ticker);pop.close();match=null;document.body.classList.remove('dueling');$('#duel').textContent='친구 대결';$('#clockRow').hidden=true
+ launch(solo.level);pageLevels(Math.floor(level/25));({parts,initial,order,picked,undoGame,guide,won,hints,lastStars,grew,started}=solo);started+=performance.now()-solo.pause;resizePuzzle();refresh()
+}
+$('#duel').onclick=()=>match?popup('대결을 끝낼까요?','<p>개인 도전 화면으로 돌아가요. 대결 기록은 사라져요.</p>',[['계속하기'],['종료',endMatch,'solid']]):duelSetup()
+$('#course').onchange=switchTrack
+const places=['신비한 숲','바닷속 왕국','황금 피라미드','얼음 왕국','우주 탐험'],chiefs=['숲의 수호자','거대 문어','모래 거인','얼음 용','은하계 대마왕']
+const themes=['#289266','#127fc6','#c47726','#5685cb','#5941b9'],gifts=['새싹 망토','산호 망토','사막 망토','눈꽃 망토','은하 망토','나뭇잎 모자','진주 왕관','황금 왕관','얼음 왕관','별빛 왕관']
+const dyes=['#29bd85','#fa6871','#ef9e2e','#4dc8f2','#824aea','#32b770','#ee75af','#ffbe23','#58d6ff','#9859eb']
+const trackData={}
+let quest,started=performance.now(),noticeTimer
+function loadQuest(){
+ let data=trackData[storeKey()]
+ try{data??=JSON.parse(localStorage[storeKey()])?.quest}catch{}
+ quest=Object.assign({boss:[],opened:[],hat:-1,cape:-1,streak:0,best:0,fast:false,date:''},data)
+ trackData[storeKey()]=quest
+ if(total()===150&&!quest.date)quest.date=fullDate||new Date().toLocaleDateString('ko-KR')
+}
+loadQuest()
+function sceneArt(i){
+ const objects=[
+ '<circle cx="126" cy="36" r="20" fill="#fff2ad"/><path d="M0 87Q60 13 132 77T250 61V120H0" fill="#73c790"/>'+[16,47,178,208,238].map((x,j)=>'<path transform="translate('+x+' '+(j%2?22:4)+')" fill="#19846d" d="M0 4L-23 48H-14L-30 76H30L14 48H23Z"/>').join(''),
+ '<g fill="none" stroke="#e0ffff" stroke-width="3"><circle cx="37" cy="35" r="15"/><circle cx="64" cy="12" r="6"/><circle cx="208" cy="44" r="18"/></g><path fill="#ff8a64" d="M90 36Q128 2 160 36Q128 70 90 36L66 18V54Z"/><circle cx="143" cy="34" r="4"/>',
+ '<circle cx="179" cy="31" r="23" fill="#fff3a8"/><path fill="#e7a249" d="M0 92L66 12 134 92 168 32 240 96Z"/><path fill="#ad6127" d="M66 12L134 92H91ZM168 32L240 96H190Z"/>',
+ '<path fill="#7293df" d="M0 90L50 6 99 77 174 5 240 94Z"/><path fill="white" d="M26 46L50 6 74 41 53 30 43 46 38 35ZM137 41L174 5 204 46 180 31 157 48 158 30Z"/>',
+ '<circle cx="156" cy="41" r="34" fill="#eb8bc8"/><ellipse cx="156" cy="41" rx="68" ry="11" transform="rotate(-20 156 41)" stroke="#ffdf74" stroke-width="7" fill="none"/><path fill="white" d="M36 15L41 30 55 35 41 39 36 55 31 39 16 35 31 30Z"/>'
+ ]
+ return '<svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="'+['#b8efea','#54cced','#ffdc94','#bce8ff','#342f81'][i]+'"/>'+objects[i]+'<path fill="'+themes[i]+'" d="M0 71Q45 94 117 73T240 69V110H0Z"/></svg>'
+}
+function dressed(c=quest.cape,h=quest.hat){
+ let s=pet(rank()).replace('0 0 100 100','-15 -17 130 125')
+ if(c>=0)s=s.replace('<ellipse','<path fill="'+dyes[c]+'" d="M30 40L-12 93 50 79 112 93 70 40Z"/><ellipse').replace('#f46584',dyes[c]).replace('#ff6277',dyes[c])
+ if(h>=0)s=s.replace('</svg>','<path d="M19 -8L36 4 50 -14 64 4 81 -8 74 30H26Z" fill="'+dyes[h]+'" stroke="#fff" stroke-width="2"/><path d="M50 2L58 12 50 22 42 12Z" fill="white"/><path stroke="#ffe9ac" stroke-width="5" d="M24 27H76"/></svg>')
+ return s
+}
+const bossLevel=i=>i*10+9
+function available(i){return i<5?total()>=[3,15,35,65,100][i]:quest.boss.includes(i-5)}
+function badges(){return [
+ ['첫걸음','첫 문제 완성',done.length>0],['천재 수학자','서로 다른 10단계에서 별 3개',stars.filter(x=>x===3).length>=10],['번개 손','30초 안에 한 문제 완성',quest.fast],['집중력 달인','힌트 없이 5문제 연속 완성',quest.best>=5],['칠교 마스터','50단계 완주',done.length===50],['전설의 수학왕','별 150개 수집',total()===150],['세계 탐험가','보스 5명에게 승리',quest.boss.length===5]
+]}
+function fire(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const host=pop.open?pop:document.body
+ for(let i=0;i<48;i++){
+ let el=document.createElement('i');el.style.cssText='position:fixed;pointer-events:none;z-index:9999;top:0;left:'+Math.random()*100+'%;width:8px;height:13px;background:'+ink[i%7]
+ host.append(el)
+ let a=el.animate([{transform:'translateY(-25px)'},{transform:'translateY(105vh) rotate('+Math.random()*1100+'deg)',opacity:0}],{duration:1200+850*Math.random(),delay:300*Math.random(),fill:'both'})
+ a.onfinish=()=>el.remove()
+ }
+}
+function celebrate(prior){
+ quest.fast ||= performance.now()-started<=30000
+ quest.streak=hints?0:quest.streak+1;quest.best=Math.max(quest.best,quest.streak)
+ if(total()===150&&!quest.date)quest.date=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})
+ fire()
+ const msg=total()===150?'황금 수료증을 받을 수 있어요!':level%10===9?'보스에게 도전하세요!':gifts.some((_,i)=>available(i)&&!quest.opened.includes(i))?'열 수 있는 보물상자가 있어요!':badges().filter(b=>b[2]).length>prior?'새 배지를 받았어요!':quest.streak>1?'힌트 없이 '+quest.streak+'회 연속 성공!':'멋진 풀이예요!'
+ $('#notice').textContent=msg;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,3100)
+}
+$('#pages').insertAdjacentHTML('beforebegin','<div id="adventure"><button id="mapBtn"></button><button id="boxBtn"></button><button id="badgeBtn"></button></div>')
+$('#game').insertAdjacentHTML('afterend','<div id="notice" hidden role="status"></div>')
+$('#gameTools').insertAdjacentHTML('beforebegin','<div id="questActions"><button id="fight" hidden></button><button id="gold" hidden>황금 수료증 받기</button></div>')
+function syncQuest(){
+ let i=Math.floor(level/10),ready=gifts.filter((_,j)=>available(j)&&!quest.opened.includes(j)).length
+ if($('#mapBtn').dataset.area!==String(i)){
+ $('#mapBtn').dataset.area=i;$('#mapBtn').innerHTML=sceneArt(i)+'<span>모험 지도 · '+places[i]+'  ›</span>'
+ }
+ $('#boxBtn').textContent='보물상자 '+(ready?'+'+ready:'');$('#boxBtn').classList.toggle('lit',ready>0)
+ $('#badgeBtn').textContent='배지 '+badges().filter(x=>x[2]).length+'/7'
+ $('#fight').hidden=!!match||level%10!==9||!stars[level]
+ $('#fight').textContent=chiefs[i]+(quest.boss.includes(i)?' 재대결':' 대결')
+ $('#gold').hidden=!!match||total()!==150
+ $('#gold').onclick=()=>certificate(50,true)
+ $('#fight').onclick=()=>bossQuiz(i)
+}
+function worldMap(){
+ popup('별이의 모험 지도','<p>각 세계의 마지막 단계를 완성하고 보스를 이기면 다음 길이 열려요. 단계 선택에서는 자유롭게 연습할 수 있어요.</p><div id="worlds"></div>',[['닫기'],['보물상자',closet,'solid']])
+ let unlocked=true
+ places.forEach((name,i)=>{
+ let end=bossLevel(i),first=stars.findIndex((s,k)=>k>=end-9&&k<=end&&!s),score=stars.slice(end-9,end+1).filter(Boolean).length
+ let row=document.createElement('div');row.className='world';$('#worlds').append(row)
+ let b=document.createElement('button');row.append(b);b.disabled=!unlocked;b.innerHTML=sceneArt(i)+'<span>'+name+'<small>'+(end-8)+'~'+(end+1)+'단계 · '+score+'/10</small></span>'
+ b.onclick=()=>{pop.close();openLevel(first<0?end:first);game.scrollIntoView({block:'center'})}
+ let c=document.createElement('button');row.append(c);c.disabled=!stars[end]||!unlocked;c.innerHTML=chiefs[i]+'<small>'+(quest.boss.includes(i)?'승리 ✓':!unlocked?'길 잠김':stars[end]?'대결 시작':(end+1)+'단계 필요')+'</small>';c.onclick=()=>bossQuiz(i)
+ unlocked=unlocked&&quest.boss.includes(i)
+ })
+}
+function closet(){
+ popup('별이의 보물상자','<div class="look">'+dressed()+'</div><b>★ '+total()+'개 · 별은 줄어들지 않아요</b><div class="loot"></div>',[['지도',worldMap],['기본 모습',()=>{quest.cape=quest.hat=-1;persist();rewards();closet()}],['완료',()=>pop.close(),'solid']])
+ gifts.forEach((name,i)=>{
+ const slot=i<5?'cape':'hat',worn=quest[slot]===i,got=quest.opened.includes(i)
+ let b=button('.loot',got?dressed(i<5?i:-1,i>=5?i:-1):'<svg viewBox="0 0 64 50"><rect x="5" y="6" width="54" height="41" rx="7" fill="'+dyes[i]+'"/><path stroke="#ffcf51" stroke-width="6" d="M5 25H59M14 6V47M50 6V47"/><rect x="25" y="18" width="14" height="15" rx="3" fill="#ffe18e"/><circle cx="32" cy="25" r="3"/></svg>',name,()=>{
+ if(!got)quest.opened.push(i)
+ quest[slot]=worn?-1:i;persist();rewards();closet();if(!got)fire()
+ })
+ b.disabled=!available(i);b.classList.toggle('on',worn)
+ b.insertAdjacentHTML('beforeend','<small>'+(got?name+(worn?' ✓':''):available(i)?'열기':i<5?'★ '+[3,15,35,65,100][i]:((i-4)*10)+'단계 보스')+'</small>')
+ })
+}
+function achievements(){
+ popup('나의 업적 배지','<div class="medals">'+badges().map(([a,b,ok])=>'<div class="'+(ok?'earned':'')+'"><b>'+(ok?'★':'☆')+'</b><span>'+a+'<small>'+b+'</small></span></div>').join('')+'</div><p>힌트 없이 '+quest.streak+'회 연속 성공 · 최고 '+quest.best+'회</p>',[['닫기'],[total()===150?'황금 수료증':'별이 꾸미기',total()===150?()=>certificate(50,true):closet,'solid']])
+}
+$('#boxBtn').onclick=closet;$('#badgeBtn').onclick=achievements;$('#mapBtn').onclick=worldMap
+function bossQuiz(i,round=0){
+ if(!stars[bossLevel(i)])return
+ const k=(i+round)%5
+ const rules=['오른쪽으로 90° 돌리기','좌우로 뒤집기','180° 돌리기','위아래로 뒤집기','좌우로 뒤집은 뒤 오른쪽으로 90° 돌리기']
+ const points=[[-2,-1],[1,-1],[1,0],[2,0],[2,2],[0,2],[0,0],[-2,0]].map(([x,y])=>[x,y-.5])
+ const transformQ=(p,t)=>p.map(([x,y])=>[[-y,x],[-x,y],[-x,-y],[x,-y],[-y,-x],[y,-x]][t])
+ const original=transformQ(points,Math.floor(Math.random()*6))
+ function diagram(P){return '<svg viewBox="-2.6 -2.6 5.2 5.2">'+graph(5,5)+poly(P,themes[i])+'</svg>'}
+ const goal=i+1
+ popup(chiefs[i]+' · '+(round+1)+' / '+goal,'<p>보기와 같은 조각에 다음 동작을 하면 어떤 모양일까요?</p><b>'+rules[k]+'</b><div class="question">'+diagram(original)+'</div><div class="options"></div><p id="feedback" role="status">알맞은 모양을 고르세요.</p>',[['나가기']])
+ let options=[k,(k+1)%6,(k+3)%6]
+ for(let a=2;a>0;a--){let b=Math.floor(Math.random()*(a+1));[options[a],options[b]]=[options[b],options[a]]}
+ options.forEach((o,j)=>{
+ let b=button('.options',diagram(transformQ(original,o)),(j+1)+'번',()=>{
+ if(o!==k){b.disabled=true;$('#feedback').textContent='긴 쪽과 짧은 쪽이 어디로 움직일지 생각해 보세요.';return}
+ if(round+1<goal){bossQuiz(i,round+1);return}
+ if(!quest.boss.includes(i))quest.boss.push(i)
+ persist();rewards()
+ popup(chiefs[i]+'에게 승리!',sceneArt(i)+'<p>'+gifts[i+5]+' 보물상자를 열 수 있어요.</p>',[['닫기'],['모험 지도',worldMap],['보물상자',closet,'solid']]);fire()
+ })
+ })
+}
+
+function placeMenu(){
+ let narrow=window.innerWidth<=850
+ let menu=$('#adventure')
+ let before=$(narrow?'#puzzle .bar':'#pages')
+ if(menu.nextElementSibling!==before)before.before(menu)
+}
+window.addEventListener('resize',placeMenu);placeMenu()
+mode(true)
+</script>
+<style>
+#pages{display:flex;gap:5px;margin:0 0 10px}#pages button{flex:1;padding:7px;font-size:14px}#progress{margin-bottom:12px}#early{width:100%;color:#6744c3;font-size:13px}
+#course{font:inherit;font-weight:bold;background:#f0ecff;color:#6043cb;padding:11px 8px;border:1px solid #ded6ff;border-radius:12px;cursor:pointer}
+body:not(.play) #course,body.dueling #course{display:none}
+#lesson{display:flex;align-items:center;justify-content:center;gap:20px;background:#f8f7ff;border-bottom:1px solid #eeebff;padding:7px 16px;word-break:keep-all}
+#model{width:125px;height:99px;flex-shrink:0}
+#measure{display:block;margin-top:5px;color:#6851ce}
+#puzzle .board{display:flex}
+#puzzle aside{min-width:0}
+@media(max-width:1100px){body.play header{flex-wrap:wrap;height:auto;min-height:72px;padding:6px 3.5%;gap:6px}body.play #help span{display:none}#course{font-size:13px}}
+@media(max-width:850px){body.play #switch{width:100%;order:10}body.play #switch button{flex:1}body.play #course{order:11}body.play #switch{width:calc(100% - 115px)}#lesson{gap:10px;font-size:13px;padding:5px 10px}#model{width:95px;height:85px}body.play header{min-height:60px}}
+@media(max-width:650px){body.play header{gap:3px}#course{padding:9px 4px}#note{padding:0 8px;word-break:keep-all}}
+</style>
+
+<style>
+#adventure{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px}
+#mapBtn{grid-column:1/-1;position:relative;overflow:hidden;height:80px;padding:0;color:white}
+#mapBtn svg{width:100%;height:auto;position:absolute;bottom:0}
+#mapBtn span{position:absolute;bottom:6px;text-shadow:0 1px 4px #0006}
+#boxBtn,#badgeBtn{padding:8px 2px;font-size:13px;background:#f4f1ff;color:#5d46c2}
+#boxBtn.lit,#gold,#fight{background:#ffe8a7;color:#78400c}
+#questActions{display:flex;gap:6px;justify-content:center}
+#questActions button{font-size:13px;padding:7px}
+#notice{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);background:#392777;color:white;padding:9px 16px;border-radius:16px;white-space:nowrap;font-weight:bold;pointer-events:none}
+.world,.medals>div{display:flex;gap:6px;align-items:center;padding:5px;border-radius:14px;background:#f5f4fc;margin:6px 0}
+.world button:first-child{flex:1;justify-content:start;text-align:left;padding:4px}
+.world button:last-child{flex-direction:column;font-size:13px;gap:0;background:white;padding:6px}
+.world svg{width:90px;height:auto;border-radius:9px}
+#pop small{display:block;font-size:11px;color:#645c8b}
+#pop .look svg,.question svg{width:120px;height:120px}
+.loot,.options{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.options{grid-template-columns:repeat(3,1fr)}
+.loot button{flex-direction:column;padding:6px 0;gap:1px}
+.loot button:disabled,.world button:disabled{opacity:.58}
+.loot svg{width:48px;height:51px}
+.options svg{width:100%;height:auto}
+.medals>div{padding:6px 16px;text-align:left;color:#777492}
+.medals b{font-size:26px;margin-right:8px}
+.medals .earned{background:#ffefc4;color:#905417}
+#pop:has(.loot){width:min(490px,96vw)}
+#puzzle aside{min-height:0;padding:16px 20px}
+#puzzle aside hr,#puzzle aside h2:nth-of-type(2),#sample,#mission{display:none}
+#puzzle aside h2{margin-bottom:8px}
+#puzzle #progress{margin-bottom:8px}
+#levels{gap:6px}
+#puzzle #award{margin-top:8px}
+@media(max-width:850px){
+#puzzle aside{padding:12px}
+#mapBtn{grid-column:auto;height:41px;font-size:12px;background:#275d63}
+#mapBtn span{bottom:12px}
+#mapBtn svg{opacity:.3}
+#adventure{grid-template-columns:1.7fr 1fr 1fr;margin:0 0 6px}
+#puzzle>.board>#adventure{padding:6px 8px 0}
+body.dueling #adventure{display:none}
+#badgeBtn,#boxBtn{font-size:12px}
+#notice{font-size:12px}
+}
+@media(max-width:460px){.world svg{width:48px}.world button{font-size:12px}.world button:last-child{font-size:11px}.loot small{font-size:10px!important}#pop:has(.loot){padding:10px}#mapBtn{font-size:11px}}
+</style>
+</html>
